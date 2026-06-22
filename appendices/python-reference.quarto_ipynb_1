@@ -1,0 +1,1351 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"Python Reference for Computer Vision Labs\"\n",
+        "subtitle: \"NumPy, Matplotlib, SciPy, scikit-learn, and Colab tools for The Mathematics of Modern Computer Vision\"\n",
+        "format:\n",
+        "  html:\n",
+        "    toc: true\n",
+        "    toc-depth: 3\n",
+        "    number-sections: false\n",
+        "    code-fold: false\n",
+        "jupyter: python3\n",
+        "---\n",
+        "\n",
+        "# Python Reference for the Computer Vision Labs\n",
+        "\n",
+        "This page is a practical reference for the computer labs in *The Mathematics of Modern Computer Vision*. It is not a replacement for the mathematical chapters. Instead, it explains the Python tools students will repeatedly use when implementing the ideas from the book.\n",
+        "\n",
+        "The guiding principle is simple:\n",
+        "\n",
+        "> In computer vision, an image is both a mathematical object and a numerical array.\n",
+        "\n",
+        "A grayscale image is often represented as a matrix\n",
+        "\n",
+        "$$\n",
+        "I \\in \\mathbb{R}^{H \\times W},\n",
+        "$$\n",
+        "\n",
+        "and a color image is often represented as a three-dimensional array\n",
+        "\n",
+        "$$\n",
+        "I \\in \\mathbb{R}^{H \\times W \\times C},\n",
+        "$$\n",
+        "\n",
+        "where $H$ is height, $W$ is width, and $C$ is the number of channels. Most Python code in the labs is about carefully translating mathematical operations on images, vectors, matrices, functions, probabilities, and optimization problems into reliable array computations.\n",
+        "\n",
+        "# 1. Recommended Colab Setup\n",
+        "\n",
+        "Each notebook can be opened in Google Colab from the repository:\n",
+        "\n",
+        "```text\n",
+        "https://github.com/wanghemath/Book-MathCV\n",
+        "```\n",
+        "\n",
+        "A typical lab begins with imports like the following."
+      ],
+      "id": "5a988f3c"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import numpy as np\n",
+        "import matplotlib.pyplot as plt\n",
+        "\n",
+        "from scipy import ndimage, signal, optimize, linalg\n",
+        "from sklearn.model_selection import train_test_split\n",
+        "from sklearn.metrics import accuracy_score, confusion_matrix\n",
+        "\n",
+        "np.set_printoptions(precision=4, suppress=True)"
+      ],
+      "id": "6fbc733e",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "For reproducible experiments, set a random seed."
+      ],
+      "id": "272edd09"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "rng = np.random.default_rng(2026)"
+      ],
+      "id": "4d77d435",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "The labs mostly use packages already available in Google Colab:\n",
+        "\n",
+        "- `numpy` for arrays, vectors, matrices, random numbers, and linear algebra.\n",
+        "- `matplotlib` for plotting images, curves, histograms, and diagnostics.\n",
+        "- `scipy` for filtering, optimization, distance transforms, morphology, and numerical routines.\n",
+        "- `scikit-learn` for classical machine learning tools, metrics, PCA, clustering, and train/test splits.\n",
+        "- `tensorflow` is optional in selected modern AI labs.\n",
+        "\n",
+        "# 2. Images as Arrays\n",
+        "\n",
+        "## 2.1 Grayscale images\n",
+        "\n",
+        "A grayscale image is usually a two-dimensional array."
+      ],
+      "id": "961d160c"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "H, W = 80, 120\n",
+        "Y, X = np.mgrid[0:H, 0:W]\n",
+        "image = np.exp(-((X - 60)**2 + (Y - 40)**2) / (2 * 18**2))\n",
+        "\n",
+        "print(image.shape)\n",
+        "print(image.min(), image.max())"
+      ],
+      "id": "50f5c5bd",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "The first index is the row coordinate and the second index is the column coordinate.\n",
+        "\n",
+        "```text\n",
+        "image[row, column]\n",
+        "```\n",
+        "\n",
+        "Mathematically, we often write a point as $(x,y)$, where $x$ is horizontal and $y$ is vertical. In NumPy, this corresponds to\n",
+        "\n",
+        "```text\n",
+        "image[y, x]\n",
+        "```\n",
+        "\n",
+        "This distinction is one of the most common sources of bugs in computer vision.\n",
+        "\n",
+        "## 2.2 Color images\n",
+        "\n",
+        "A color image is usually a three-dimensional array."
+      ],
+      "id": "ad1634cd"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "rgb = np.zeros((H, W, 3))\n",
+        "rgb[..., 0] = X / (W - 1)       # red channel\n",
+        "rgb[..., 1] = Y / (H - 1)       # green channel\n",
+        "rgb[..., 2] = image             # blue channel\n",
+        "\n",
+        "print(rgb.shape)"
+      ],
+      "id": "6b74430b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "The usual channel order in Matplotlib and most deep learning code is RGB:\n",
+        "\n",
+        "```text\n",
+        "image[row, column, channel]\n",
+        "```\n",
+        "\n",
+        "Some libraries, especially OpenCV, use BGR order. When moving between libraries, always check the channel convention.\n",
+        "\n",
+        "# 3. Displaying Images\n",
+        "\n",
+        "## 3.1 Basic image display"
+      ],
+      "id": "6e5a0329"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "plt.figure(figsize=(5, 3))\n",
+        "plt.imshow(image, cmap=\"gray\")\n",
+        "plt.title(\"Grayscale image\")\n",
+        "plt.axis(\"off\")\n",
+        "plt.show()"
+      ],
+      "id": "e4dfae51",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "For grayscale images, use `cmap=\"gray\"`. For color images, do not pass a colormap."
+      ],
+      "id": "4a44dacd"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "plt.figure(figsize=(5, 3))\n",
+        "plt.imshow(rgb)\n",
+        "plt.title(\"RGB image\")\n",
+        "plt.axis(\"off\")\n",
+        "plt.show()"
+      ],
+      "id": "4ed2d830",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 3.2 Fixing intensity ranges\n",
+        "\n",
+        "When comparing images, use the same display scale."
+      ],
+      "id": "457fb13c"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "noisy = image + 0.15 * rng.normal(size=image.shape)\n",
+        "blurred = ndimage.gaussian_filter(noisy, sigma=2.0)\n",
+        "\n",
+        "plt.figure(figsize=(9, 3))\n",
+        "\n",
+        "plt.subplot(1, 3, 1)\n",
+        "plt.imshow(image, cmap=\"gray\", vmin=0, vmax=1)\n",
+        "plt.title(\"Original\")\n",
+        "plt.axis(\"off\")\n",
+        "\n",
+        "plt.subplot(1, 3, 2)\n",
+        "plt.imshow(noisy, cmap=\"gray\", vmin=0, vmax=1)\n",
+        "plt.title(\"Noisy\")\n",
+        "plt.axis(\"off\")\n",
+        "\n",
+        "plt.subplot(1, 3, 3)\n",
+        "plt.imshow(blurred, cmap=\"gray\", vmin=0, vmax=1)\n",
+        "plt.title(\"Blurred\")\n",
+        "plt.axis(\"off\")\n",
+        "\n",
+        "plt.show()"
+      ],
+      "id": "3d4b50c9",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "If `vmin` and `vmax` are omitted, Matplotlib rescales each image separately. That can make two different images look more similar than they really are.\n",
+        "\n",
+        "# 4. Array Shape, Indexing, and Slicing\n",
+        "\n",
+        "## 4.1 Shape conventions\n",
+        "\n",
+        "Common image shapes:\n",
+        "\n",
+        "| Object | Shape | Meaning |\n",
+        "|---|---:|---|\n",
+        "| Grayscale image | `(H, W)` | height by width |\n",
+        "| RGB image | `(H, W, 3)` | height by width by channels |\n",
+        "| Batch of grayscale images | `(N, H, W)` | number by height by width |\n",
+        "| Batch of RGB images | `(N, H, W, 3)` | number by height by width by channels |\n",
+        "| Flattened image | `(H * W,)` | vectorized image |\n",
+        "| Data matrix | `(N, d)` | samples by features |\n",
+        "\n",
+        "## 4.2 Slicing patches"
+      ],
+      "id": "9a943700"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "patch = image[25:55, 45:75]\n",
+        "\n",
+        "plt.figure(figsize=(3, 3))\n",
+        "plt.imshow(patch, cmap=\"gray\", vmin=0, vmax=1)\n",
+        "plt.title(\"Image patch\")\n",
+        "plt.axis(\"off\")\n",
+        "plt.show()"
+      ],
+      "id": "960d1d17",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "The slice `image[25:55, 45:75]` means rows 25 through 54 and columns 45 through 74.\n",
+        "\n",
+        "## 4.3 Boolean masks\n",
+        "\n",
+        "Boolean masks are useful for segmentation."
+      ],
+      "id": "afd64710"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "mask = image > 0.5\n",
+        "\n",
+        "plt.figure(figsize=(5, 3))\n",
+        "plt.imshow(mask, cmap=\"gray\")\n",
+        "plt.title(\"Binary mask\")\n",
+        "plt.axis(\"off\")\n",
+        "plt.show()"
+      ],
+      "id": "d9e1f48e",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "A mask can be used to compute statistics inside a region."
+      ],
+      "id": "3d280726"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "mean_inside = image[mask].mean()\n",
+        "mean_outside = image[~mask].mean()\n",
+        "print(mean_inside, mean_outside)"
+      ],
+      "id": "468c5cb3",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 5. Data Types and Normalization\n",
+        "\n",
+        "Images may be stored as integers or floats."
+      ],
+      "id": "ff4c6ada"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "image_uint8 = (255 * image).astype(np.uint8)\n",
+        "image_float = image_uint8.astype(float) / 255.0\n",
+        "\n",
+        "print(image_uint8.dtype, image_uint8.min(), image_uint8.max())\n",
+        "print(image_float.dtype, image_float.min(), image_float.max())"
+      ],
+      "id": "5d928822",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Important conventions:\n",
+        "\n",
+        "- `uint8` images usually use values from 0 to 255.\n",
+        "- Floating point images usually use values from 0 to 1.\n",
+        "- Many machine learning models expect floating point arrays.\n",
+        "- Before optimization or learning, normalize features when scales are very different.\n",
+        "\n",
+        "A safe normalization helper is:"
+      ],
+      "id": "754660cd"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def normalize01(a, eps=1e-12):\n",
+        "    a = np.asarray(a, dtype=float)\n",
+        "    return (a - a.min()) / (a.max() - a.min() + eps)"
+      ],
+      "id": "79caaf0e",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 6. Coordinates, Grids, and Functions\n",
+        "\n",
+        "## 6.1 Coordinate grids\n",
+        "\n",
+        "Use `np.mgrid` or `np.meshgrid` to create coordinate arrays."
+      ],
+      "id": "707c342e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "H, W = 100, 140\n",
+        "Y, X = np.mgrid[0:H, 0:W]\n",
+        "\n",
+        "circle = ((X - 70)**2 + (Y - 50)**2) <= 25**2"
+      ],
+      "id": "61e10010",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "The arrays `X` and `Y` have the same shape as the image. They store the coordinate at each pixel.\n",
+        "\n",
+        "## 6.2 Continuous functions sampled on a grid"
+      ],
+      "id": "fedaec51"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "x = np.linspace(-2, 2, W)\n",
+        "y = np.linspace(-1.5, 1.5, H)\n",
+        "Xc, Yc = np.meshgrid(x, y)\n",
+        "\n",
+        "f = np.sin(4 * Xc) * np.cos(3 * Yc)\n",
+        "\n",
+        "plt.figure(figsize=(5, 3))\n",
+        "plt.imshow(f, cmap=\"gray\", extent=[x.min(), x.max(), y.max(), y.min()])\n",
+        "plt.title(\"Sampled continuous function\")\n",
+        "plt.colorbar()\n",
+        "plt.show()"
+      ],
+      "id": "3241ab06",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "The `extent` argument tells Matplotlib which mathematical coordinates correspond to the image boundary.\n",
+        "\n",
+        "# 7. Vectorization and Data Matrices\n",
+        "\n",
+        "Many vision algorithms turn images into vectors."
+      ],
+      "id": "d397ddbc"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "vec = image.reshape(-1)\n",
+        "print(vec.shape)"
+      ],
+      "id": "0e7f1191",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "A collection of images becomes a data matrix."
+      ],
+      "id": "44ecf0fa"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "N = 20\n",
+        "images = []\n",
+        "for k in range(N):\n",
+        "    cx = rng.uniform(35, 85)\n",
+        "    cy = rng.uniform(25, 55)\n",
+        "    sigma = rng.uniform(10, 20)\n",
+        "    img = np.exp(-((X - cx)**2 + (Y - cy)**2) / (2 * sigma**2))\n",
+        "    images.append(img)\n",
+        "\n",
+        "images = np.array(images)\n",
+        "X_data = images.reshape(N, -1)\n",
+        "print(images.shape)\n",
+        "print(X_data.shape)"
+      ],
+      "id": "573d631a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "The data matrix convention used in many labs is:\n",
+        "\n",
+        "$$\n",
+        "X \\in \\mathbb{R}^{N \\times d},\n",
+        "$$\n",
+        "\n",
+        "where $N$ is the number of images or samples and $d$ is the number of features.\n",
+        "\n",
+        "# 8. Linear Algebra Tools\n",
+        "\n",
+        "## 8.1 Norms, dot products, and distances"
+      ],
+      "id": "3bb1eb50"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "u = X_data[0]\n",
+        "v = X_data[1]\n",
+        "\n",
+        "inner = np.dot(u, v)\n",
+        "norm_u = np.linalg.norm(u)\n",
+        "distance = np.linalg.norm(u - v)\n",
+        "cosine = inner / (np.linalg.norm(u) * np.linalg.norm(v))\n",
+        "\n",
+        "print(inner, norm_u, distance, cosine)"
+      ],
+      "id": "1a79d2e7",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Useful formulas:\n",
+        "\n",
+        "$$\n",
+        "\\|u\\|_2 = \\sqrt{\\sum_i u_i^2},\n",
+        "$$\n",
+        "\n",
+        "$$\n",
+        "\\langle u,v \\rangle = \\sum_i u_i v_i,\n",
+        "$$\n",
+        "\n",
+        "$$\n",
+        "\\cos(\\theta) = \\frac{\\langle u,v \\rangle}{\\|u\\|_2\\|v\\|_2}.\n",
+        "$$\n",
+        "\n",
+        "## 8.2 Least squares\n",
+        "\n",
+        "Least squares solves\n",
+        "\n",
+        "$$\n",
+        "\\min_x \\|Ax-b\\|_2^2.\n",
+        "$$"
+      ],
+      "id": "be9c35d5"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "A = rng.normal(size=(30, 5))\n",
+        "x_true = rng.normal(size=5)\n",
+        "b = A @ x_true + 0.05 * rng.normal(size=30)\n",
+        "\n",
+        "x_hat, residuals, rank, singular_values = np.linalg.lstsq(A, b, rcond=None)\n",
+        "print(x_hat)\n",
+        "print(np.linalg.norm(A @ x_hat - b))"
+      ],
+      "id": "6112ce00",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 8.3 SVD and PCA"
+      ],
+      "id": "b7ef0b69"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "X_centered = X_data - X_data.mean(axis=0, keepdims=True)\n",
+        "U, S, Vt = np.linalg.svd(X_centered, full_matrices=False)\n",
+        "\n",
+        "print(U.shape, S.shape, Vt.shape)"
+      ],
+      "id": "2e68d398",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "The rows of `Vt` are principal directions in feature space. The first few components often capture the main modes of variation in images.\n",
+        "\n",
+        "# 9. Convolution and Filtering\n",
+        "\n",
+        "## 9.1 Basic convolution filters\n",
+        "\n",
+        "For small filters, `scipy.ndimage.convolve` is convenient."
+      ],
+      "id": "94e0333d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "mean_kernel = np.ones((5, 5)) / 25\n",
+        "smoothed = ndimage.convolve(image, mean_kernel, mode=\"reflect\")"
+      ],
+      "id": "6200d5a3",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "For derivative filters:"
+      ],
+      "id": "88bcf852"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "sobel_x = np.array([[-1, 0, 1],\n",
+        "                    [-2, 0, 2],\n",
+        "                    [-1, 0, 1]], dtype=float) / 8\n",
+        "sobel_y = sobel_x.T\n",
+        "\n",
+        "Ix = ndimage.convolve(image, sobel_x, mode=\"reflect\")\n",
+        "Iy = ndimage.convolve(image, sobel_y, mode=\"reflect\")\n",
+        "grad_mag = np.sqrt(Ix**2 + Iy**2)"
+      ],
+      "id": "ebf1d23f",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 9.2 Gaussian smoothing"
+      ],
+      "id": "d0d167ad"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "g = ndimage.gaussian_filter(image, sigma=2.0)"
+      ],
+      "id": "13e25f72",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "The Gaussian is important because it reduces high-frequency noise before derivative estimation.\n",
+        "\n",
+        "## 9.3 Boundary modes\n",
+        "\n",
+        "Common boundary modes include:\n",
+        "\n",
+        "- `reflect`: mirror the image at the boundary.\n",
+        "- `nearest`: repeat the nearest boundary value.\n",
+        "- `constant`: pad with a constant value.\n",
+        "- `wrap`: use periodic boundary conditions.\n",
+        "\n",
+        "Boundary handling can affect edges near the image border.\n",
+        "\n",
+        "# 10. Fourier Analysis\n",
+        "\n",
+        "## 10.1 Two-dimensional FFT"
+      ],
+      "id": "11be5116"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "F = np.fft.fft2(image)\n",
+        "F_shift = np.fft.fftshift(F)\n",
+        "magnitude = np.log1p(np.abs(F_shift))\n",
+        "\n",
+        "plt.figure(figsize=(5, 3))\n",
+        "plt.imshow(magnitude, cmap=\"gray\")\n",
+        "plt.title(\"Log Fourier magnitude\")\n",
+        "plt.axis(\"off\")\n",
+        "plt.show()"
+      ],
+      "id": "ff3aa3d5",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 10.2 Low-pass filtering"
+      ],
+      "id": "8fa821eb"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "H, W = image.shape\n",
+        "Y, X = np.mgrid[0:H, 0:W]\n",
+        "cy, cx = H // 2, W // 2\n",
+        "radius = 15\n",
+        "lowpass_mask = ((X - cx)**2 + (Y - cy)**2) <= radius**2\n",
+        "\n",
+        "F_low = F_shift * lowpass_mask\n",
+        "image_low = np.real(np.fft.ifft2(np.fft.ifftshift(F_low)))"
+      ],
+      "id": "9b28d150",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Fourier filtering is a numerical version of decomposing an image into frequencies.\n",
+        "\n",
+        "# 11. Morphology and Connected Components\n",
+        "\n",
+        "Binary morphology operates on masks."
+      ],
+      "id": "df2d0de2"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "mask = image > 0.35\n",
+        "opened = ndimage.binary_opening(mask, structure=np.ones((3, 3)))\n",
+        "closed = ndimage.binary_closing(opened, structure=np.ones((5, 5)))\n",
+        "\n",
+        "labels, num_labels = ndimage.label(closed)\n",
+        "print(num_labels)"
+      ],
+      "id": "0be30cbf",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Connected components help separate individual objects in a binary segmentation mask."
+      ],
+      "id": "108fe9ef"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "sizes = ndimage.sum(closed, labels, index=np.arange(1, num_labels + 1))\n",
+        "print(sizes)"
+      ],
+      "id": "16fa4801",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 12. Geometry and Cameras\n",
+        "\n",
+        "## 12.1 Homogeneous coordinates\n",
+        "\n",
+        "A two-dimensional point $(x,y)$ becomes the homogeneous vector\n",
+        "\n",
+        "$$\n",
+        "\\tilde{x} = (x,y,1)^T.\n",
+        "$$"
+      ],
+      "id": "60959bb8"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "points_2d = np.array([\n",
+        "    [10, 20],\n",
+        "    [50, 25],\n",
+        "    [80, 60]\n",
+        "], dtype=float)\n",
+        "\n",
+        "points_h = np.c_[points_2d, np.ones(len(points_2d))]\n",
+        "print(points_h)"
+      ],
+      "id": "73f44d42",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 12.2 Projecting 3D points\n",
+        "\n",
+        "A camera matrix maps homogeneous 3D points to homogeneous image points:\n",
+        "\n",
+        "$$\n",
+        "\\tilde{x} \\sim P \\tilde{X}.\n",
+        "$$"
+      ],
+      "id": "21530b3d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def project_points(P, X3):\n",
+        "    Xh = np.c_[X3, np.ones(len(X3))]\n",
+        "    xh = (P @ Xh.T).T\n",
+        "    return xh[:, :2] / xh[:, 2:3]\n",
+        "\n",
+        "K = np.array([[800, 0, 160],\n",
+        "              [0, 800, 120],\n",
+        "              [0, 0, 1]], dtype=float)\n",
+        "R = np.eye(3)\n",
+        "t = np.array([[0], [0], [0]], dtype=float)\n",
+        "P = K @ np.c_[R, t]\n",
+        "\n",
+        "X3 = np.array([[0, 0, 4],\n",
+        "               [1, 0, 5],\n",
+        "               [0, 1, 6]], dtype=float)\n",
+        "\n",
+        "x2 = project_points(P, X3)\n",
+        "print(x2)"
+      ],
+      "id": "6258c5ea",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 13. Optimization Tools\n",
+        "\n",
+        "## 13.1 Scalar objective minimization"
+      ],
+      "id": "991972b3"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def objective(z):\n",
+        "    return (z[0] - 2)**2 + 0.5 * (z[1] + 1)**2\n",
+        "\n",
+        "result = optimize.minimize(objective, x0=np.array([0.0, 0.0]))\n",
+        "print(result.x)"
+      ],
+      "id": "29161f2e",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 13.2 Nonlinear least squares\n",
+        "\n",
+        "Many geometry problems minimize reprojection residuals."
+      ],
+      "id": "c54d76d9"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def residuals(theta):\n",
+        "    a, b = theta\n",
+        "    x = np.linspace(0, 1, 20)\n",
+        "    y_obs = 2.0 * x + 0.5 + 0.05 * rng.normal(size=x.shape)\n",
+        "    return a * x + b - y_obs\n",
+        "\n",
+        "result = optimize.least_squares(residuals, x0=np.array([0.0, 0.0]))\n",
+        "print(result.x)"
+      ],
+      "id": "d5ad8def",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "For bundle adjustment, calibration, and motion estimation, the residual vector usually contains many geometric errors.\n",
+        "\n",
+        "# 14. Probability and Statistics\n",
+        "\n",
+        "## 14.1 Random noise models"
+      ],
+      "id": "68fdbb4a"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "gaussian_noise = 0.1 * rng.normal(size=image.shape)\n",
+        "noisy_gaussian = image + gaussian_noise\n",
+        "\n",
+        "poisson_counts = rng.poisson(20 * image)\n",
+        "noisy_poisson = poisson_counts / 20"
+      ],
+      "id": "55936cd0",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Gaussian noise is common in continuous measurement models. Poisson noise appears in photon-counting models.\n",
+        "\n",
+        "## 14.2 Histograms"
+      ],
+      "id": "166f2513"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "plt.figure(figsize=(5, 3))\n",
+        "plt.hist(noisy_gaussian.ravel(), bins=40)\n",
+        "plt.title(\"Intensity histogram\")\n",
+        "plt.xlabel(\"intensity\")\n",
+        "plt.ylabel(\"count\")\n",
+        "plt.show()"
+      ],
+      "id": "fd8ee2c8",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 14.3 Classification metrics"
+      ],
+      "id": "cda4ef8e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "y_true = np.array([0, 0, 1, 1, 1, 0])\n",
+        "y_pred = np.array([0, 1, 1, 1, 0, 0])\n",
+        "\n",
+        "print(accuracy_score(y_true, y_pred))\n",
+        "print(confusion_matrix(y_true, y_pred))"
+      ],
+      "id": "b4f05e19",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "In segmentation and detection labs, accuracy alone is often insufficient. IoU, Dice score, precision, recall, and average precision are more informative.\n",
+        "\n",
+        "# 15. scikit-learn Patterns\n",
+        "\n",
+        "## 15.1 Train/test split"
+      ],
+      "id": "5d1d016b"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "X_small = rng.normal(size=(100, 8))\n",
+        "y_small = (X_small[:, 0] + 0.5 * X_small[:, 1] > 0).astype(int)\n",
+        "\n",
+        "X_train, X_test, y_train, y_test = train_test_split(\n",
+        "    X_small, y_small, test_size=0.25, random_state=0, stratify=y_small\n",
+        ")\n",
+        "\n",
+        "print(X_train.shape, X_test.shape)"
+      ],
+      "id": "b6f30944",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 15.2 PCA"
+      ],
+      "id": "3ec459f6"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "from sklearn.decomposition import PCA\n",
+        "\n",
+        "pca = PCA(n_components=2)\n",
+        "Z = pca.fit_transform(X_small)\n",
+        "print(Z.shape)\n",
+        "print(pca.explained_variance_ratio_)"
+      ],
+      "id": "e35d5d89",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 15.3 Logistic regression"
+      ],
+      "id": "0b7405f1"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "from sklearn.linear_model import LogisticRegression\n",
+        "\n",
+        "clf = LogisticRegression(max_iter=1000)\n",
+        "clf.fit(X_train, y_train)\n",
+        "y_hat = clf.predict(X_test)\n",
+        "print(accuracy_score(y_test, y_hat))"
+      ],
+      "id": "3cbe2e01",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 16. TensorFlow Pattern for Optional Deep Learning Labs\n",
+        "\n",
+        "Some later labs include optional TensorFlow sections for CNNs and modern vision models. A minimal pattern is:"
+      ],
+      "id": "23143a31"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "try:\n",
+        "    import tensorflow as tf\n",
+        "    from tensorflow import keras\n",
+        "    print(\"TensorFlow version:\", tf.__version__)\n",
+        "except Exception as e:\n",
+        "    print(\"TensorFlow is not available in this runtime.\")\n",
+        "    print(e)"
+      ],
+      "id": "f2fe9f7b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "A small model may be created as follows."
+      ],
+      "id": "916b8567"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "try:\n",
+        "    import tensorflow as tf\n",
+        "    from tensorflow import keras\n",
+        "\n",
+        "    model = keras.Sequential([\n",
+        "        keras.layers.Input(shape=(28, 28, 1)),\n",
+        "        keras.layers.Conv2D(8, 3, activation=\"relu\"),\n",
+        "        keras.layers.MaxPooling2D(),\n",
+        "        keras.layers.Flatten(),\n",
+        "        keras.layers.Dense(10, activation=\"softmax\")\n",
+        "    ])\n",
+        "\n",
+        "    model.compile(\n",
+        "        optimizer=\"adam\",\n",
+        "        loss=\"sparse_categorical_crossentropy\",\n",
+        "        metrics=[\"accuracy\"]\n",
+        "    )\n",
+        "\n",
+        "    model.summary()\n",
+        "except Exception:\n",
+        "    pass"
+      ],
+      "id": "4592d486",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "For independent study, students should understand the mathematical role of each layer before treating the model as a black box.\n",
+        "\n",
+        "# 17. Useful Helper Functions\n",
+        "\n",
+        "The following helper functions appear repeatedly in computer vision notebooks."
+      ],
+      "id": "f4d68cbc"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def show_image(img, title=None, cmap=\"gray\", vmin=None, vmax=None, figsize=(5, 4)):\n",
+        "    plt.figure(figsize=figsize)\n",
+        "    if img.ndim == 2:\n",
+        "        plt.imshow(img, cmap=cmap, vmin=vmin, vmax=vmax)\n",
+        "    else:\n",
+        "        plt.imshow(np.clip(img, 0, 1))\n",
+        "    if title is not None:\n",
+        "        plt.title(title)\n",
+        "    plt.axis(\"off\")\n",
+        "    plt.show()\n",
+        "\n",
+        "\n",
+        "def mse(a, b):\n",
+        "    a = np.asarray(a, dtype=float)\n",
+        "    b = np.asarray(b, dtype=float)\n",
+        "    return np.mean((a - b)**2)\n",
+        "\n",
+        "\n",
+        "def psnr(a, b, max_value=1.0, eps=1e-12):\n",
+        "    error = mse(a, b)\n",
+        "    return 10 * np.log10(max_value**2 / (error + eps))\n",
+        "\n",
+        "\n",
+        "def iou_score(mask_a, mask_b, eps=1e-12):\n",
+        "    mask_a = np.asarray(mask_a).astype(bool)\n",
+        "    mask_b = np.asarray(mask_b).astype(bool)\n",
+        "    intersection = np.logical_and(mask_a, mask_b).sum()\n",
+        "    union = np.logical_or(mask_a, mask_b).sum()\n",
+        "    return intersection / (union + eps)\n",
+        "\n",
+        "\n",
+        "def dice_score(mask_a, mask_b, eps=1e-12):\n",
+        "    mask_a = np.asarray(mask_a).astype(bool)\n",
+        "    mask_b = np.asarray(mask_b).astype(bool)\n",
+        "    intersection = np.logical_and(mask_a, mask_b).sum()\n",
+        "    return 2 * intersection / (mask_a.sum() + mask_b.sum() + eps)"
+      ],
+      "id": "285661c9",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# 18. Common Debugging Checklist\n",
+        "\n",
+        "When a lab result looks wrong, check the following.\n",
+        "\n",
+        "## 18.1 Shape errors\n",
+        "\n",
+        "Print shapes early and often."
+      ],
+      "id": "15cd9836"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(\"image shape:\", image.shape)\n",
+        "print(\"data matrix shape:\", X_data.shape)"
+      ],
+      "id": "a4b3ff3e",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Typical mistakes:\n",
+        "\n",
+        "- Confusing `(H, W)` with `(W, H)`.\n",
+        "- Forgetting the channel dimension in RGB images.\n",
+        "- Flattening an image and then forgetting how to reshape it back.\n",
+        "- Mixing batches `(N, H, W, C)` with single images `(H, W, C)`.\n",
+        "\n",
+        "## 18.2 Coordinate errors\n",
+        "\n",
+        "Remember:\n",
+        "\n",
+        "```text\n",
+        "NumPy: image[row, column]\n",
+        "Math:  image[y, x]\n",
+        "```\n",
+        "\n",
+        "In geometric vision, point coordinates are often stored as `(x, y)`, but image arrays are indexed as `[y, x]`.\n",
+        "\n",
+        "## 18.3 Data type errors\n",
+        "\n",
+        "Check whether the image is `uint8` or float."
+      ],
+      "id": "b785f5d4"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(image_uint8.dtype)\n",
+        "print(image_float.dtype)"
+      ],
+      "id": "fc6ad8ec",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "If an image has dtype `uint8`, arithmetic can behave unexpectedly. Convert to float before filtering, optimization, or learning.\n",
+        "\n",
+        "## 18.4 Display errors\n",
+        "\n",
+        "If an image looks blank, check the minimum and maximum."
+      ],
+      "id": "1d7b1e7a"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(image.min(), image.max())"
+      ],
+      "id": "20477eb9",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Use normalization for visualization only when appropriate:"
+      ],
+      "id": "f02192f0"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "show_image(normalize01(image), title=\"Normalized for display\")"
+      ],
+      "id": "0cb2d876",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## 18.5 Randomness and reproducibility\n",
+        "\n",
+        "Use a random generator:"
+      ],
+      "id": "f79b69e6"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "rng = np.random.default_rng(2026)"
+      ],
+      "id": "cfc99289",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Avoid mixing too many random-number APIs in the same notebook.\n",
+        "\n",
+        "# 19. Performance Tips for Colab\n",
+        "\n",
+        "The labs are designed to run on standard Colab runtimes, but some experiments can become slow if array sizes are increased too much.\n",
+        "\n",
+        "Useful habits:\n",
+        "\n",
+        "- Start with small synthetic images such as `64 x 64` or `128 x 128`.\n",
+        "- Avoid Python loops over every pixel when vectorized NumPy or SciPy functions are available.\n",
+        "- Use `ndimage` and `signal` for filtering instead of manually nested loops.\n",
+        "- Use smaller training epochs when first checking a model.\n",
+        "- Save expensive model training for optional extensions or final projects.\n",
+        "- Restart the runtime if memory becomes unstable.\n",
+        "\n",
+        "# 20. How to Study With This Reference\n",
+        "\n",
+        "When working through a lab, use this page in three ways:\n",
+        "\n",
+        "1. **Before coding:** identify the array shapes and mathematical objects involved.\n",
+        "2. **While coding:** compare your implementation with the short reference patterns.\n",
+        "3. **After coding:** explain what each array represents mathematically.\n",
+        "\n",
+        "The most important skill is not memorizing syntax. The most important skill is translating clearly between mathematics and computation:\n",
+        "\n",
+        "$$\n",
+        "\\text{mathematical model} \\quad \\longleftrightarrow \\quad \\text{array computation} \\quad \\longleftrightarrow \\quad \\text{visual result}.\n",
+        "$$\n",
+        "\n",
+        "That translation is the foundation of modern computer vision."
+      ],
+      "id": "6a9dd14d"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "/Users/he.wang/miniconda3/share/jupyter/kernels/python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

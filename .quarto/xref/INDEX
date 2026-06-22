@@ -1,0 +1,116 @@
+{
+  "index.qmd": {
+    "index.html": "0873d652"
+  },
+  "introduction.qmd": {
+    "introduction.html": "f6443ce5"
+  },
+  "roadmap.qmd": {
+    "roadmap.html": "b7c8b57a"
+  },
+  "labs-summary.qmd": {
+    "labs-summary.html": "fbab432c"
+  },
+  "chapters/chapter-01-what-is-computer-vision.qmd": {
+    "chapter-01-what-is-computer-vision.html": "5d8c4bb8"
+  },
+  "chapters/chapter-02-pixels-coordinates-color.qmd": {
+    "chapter-02-pixels-coordinates-color.html": "1c33d14f"
+  },
+  "chapters/chapter-03-images-as-functions.qmd": {
+    "chapter-03-images-as-functions.html": "05adbb7f"
+  },
+  "chapters/chapter-04-linear-algebra-of-images.qmd": {
+    "chapter-04-linear-algebra-of-images.html": "897cd0f7"
+  },
+  "chapters/chapter-05-fourier-analysis-frequency.qmd": {
+    "chapter-05-fourier-analysis-frequency.html": "f2aa0570"
+  },
+  "chapters/chapter-06-convolution-filtering-local-operators.qmd": {
+    "chapter-06-convolution-filtering-local-operators.html": "ddd17949"
+  },
+  "chapters/chapter-07-edges-corners-local-features.qmd": {
+    "chapter-07-edges-corners-local-features.html": "a07b3a13"
+  },
+  "chapters/chapter-08-segmentation-as-optimization.qmd": {
+    "chapter-08-segmentation-as-optimization.html": "a0e4672e"
+  },
+  "chapters/chapter-09-morphology-and-shape.qmd": {
+    "chapter-09-morphology-and-shape.html": "b9511d10"
+  },
+  "chapters/chapter-10-curves-surfaces-level-sets.qmd": {
+    "chapter-10-curves-surfaces-level-sets.html": "97384f32"
+  },
+  "chapters/chapter-11-optical-flow-and-motion.qmd": {
+    "chapter-11-optical-flow-and-motion.html": "b5267f23"
+  },
+  "chapters/chapter-12-cameras-as-maps.qmd": {
+    "chapter-12-cameras-as-maps.html": "5f48847a"
+  },
+  "chapters/chapter-13-camera-calibration.qmd": {
+    "chapter-13-camera-calibration.html": "034336f4"
+  },
+  "chapters/chapter-14-epipolar-geometry.qmd": {
+    "chapter-14-epipolar-geometry.html": "c5bc947d"
+  },
+  "chapters/chapter-15-stereo-vision-and-depth.qmd": {
+    "chapter-15-stereo-vision-and-depth.html": "c10c8c99"
+  },
+  "chapters/chapter-16-structure-from-motion.qmd": {
+    "chapter-16-structure-from-motion.html": "ae013e4f"
+  },
+  "chapters/chapter-17-bundle-adjustment.qmd": {
+    "chapter-17-bundle-adjustment.html": "a2589acb"
+  },
+  "chapters/chapter-18-probabilistic-models-of-images.qmd": {
+    "chapter-18-probabilistic-models-of-images.html": "1e4a36d4"
+  },
+  "chapters/chapter-19-classification-mathematical-view.qmd": {
+    "chapter-19-classification-mathematical-view.html": "a6045522"
+  },
+  "chapters/chapter-20-representation-learning.qmd": {
+    "chapter-20-representation-learning.html": "8e909e60"
+  },
+  "chapters/chapter-21-convolutional-neural-networks.qmd": {
+    "chapter-21-convolutional-neural-networks.html": "7a747518"
+  },
+  "chapters/chapter-22-training-vision-models.qmd": {
+    "chapter-22-training-vision-models.html": "a0ca87b3"
+  },
+  "chapters/chapter-23-object-detection.qmd": {
+    "chapter-23-object-detection.html": "a88b9efb"
+  },
+  "chapters/chapter-24-semantic-instance-segmentation.qmd": {
+    "chapter-24-semantic-instance-segmentation.html": "32a3dd41"
+  },
+  "chapters/chapter-25-vision-transformers.qmd": {
+    "chapter-25-vision-transformers.html": "f51ad932"
+  },
+  "chapters/chapter-26-self-supervised-vision.qmd": {
+    "chapter-26-self-supervised-vision.html": "9613fa15"
+  },
+  "chapters/chapter-27-vision-language-models.qmd": {
+    "chapter-27-vision-language-models.html": "cbfa35f9"
+  },
+  "chapters/chapter-28-promptable-segmentation-foundation-models.qmd": {
+    "chapter-28-promptable-segmentation-foundation-models.html": "f6f2e56e"
+  },
+  "chapters/chapter-29-diffusion-models-for-images.qmd": {
+    "chapter-29-diffusion-models-for-images.html": "ee4f508b"
+  },
+  "chapters/chapter-30-vision-age-of-multimodal-ai.qmd": {
+    "chapter-30-vision-age-of-multimodal-ai.html": "2940c6ba"
+  },
+  "appendices/notation.qmd": {
+    "notation.html": "1c94574e"
+  },
+  "final-projects.qmd": {
+    "final-projects.html": "99eacb8f"
+  },
+  "appendices/python-reference.qmd": {
+    "python-reference.html": "2caf0d5c"
+  },
+  "references.qmd": {
+    "references.html": "95c112a8"
+  }
+}

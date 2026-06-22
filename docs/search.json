@@ -1,0 +1,72 @@
+[
+  {
+    "objectID": "labs-summary.html",
+    "href": "labs-summary.html",
+    "title": "Computer Labs",
+    "section": "",
+    "text": "Computer Labs\nThis page collects the Google Colab notebooks for The Mathematics of Modern Computer Vision. The book repository is:\nhttps://github.com/wanghemath/Book-MathCV\nEach lab is designed for independent study. The notebooks include the necessary mathematical background before programming, guided examples, visualizations, exercises, AI-assisted reflection prompts, and a mini-project.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Computer Labs</span>"
+    ]
+  },
+  {
+    "objectID": "labs-summary.html#how-to-use-the-labs",
+    "href": "labs-summary.html#how-to-use-the-labs",
+    "title": "Computer Labs",
+    "section": "How to use the labs",
+    "text": "How to use the labs\nThere are two standard ways to open a lab.\n\nClick Open in Colab in the table below.\nIn Colab, choose File \\(\\to\\) Save a copy in Drive before editing.\n\nThe direct Colab link pattern is:\nhttps://colab.research.google.com/github/wanghemath/Book-MathCV/blob/main/labs/&lt;notebook-name&gt;.ipynb\nFor example:\nhttps://colab.research.google.com/github/wanghemath/Book-MathCV/blob/main/labs/lab-01-what-is-computer-vision.ipynb",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Computer Labs</span>"
+    ]
+  },
+  {
+    "objectID": "labs-summary.html#lab-sequence",
+    "href": "labs-summary.html#lab-sequence",
+    "title": "Computer Labs",
+    "section": "Lab sequence",
+    "text": "Lab sequence\n\n\n\nLab\nTitle\nMain focus\nColab\nNotebook\n\n\n\n\n1\nWhat Is Computer Vision?\nComputer vision as inverse problem, prediction problem, and representation problem.\nOpen in Colab\nlab-01-what-is-computer-vision.ipynb\n\n\n2\nPixels, Coordinates, and Color Spaces\nPixel grids, image coordinates, RGB channels, color spaces, quantization, histograms, and normalization.\nOpen in Colab\nlab-02-pixels-coordinates-color.ipynb\n\n\n3\nImages as Functions on Domains\nImages as sampled functions, interpolation, resizing, aliasing, gradients, warping, and finite differences.\nOpen in Colab\nlab-03-images-as-functions.ipynb\n\n\n4\nLinear Algebra of Images\nVectorization, norms, inner products, SVD compression, PCA, projections, and patch embeddings.\nOpen in Colab\nlab-04-linear-algebra-of-images.ipynb\n\n\n5\nFourier Analysis and Frequency\nFourier bases, 1D/2D DFT, magnitude and phase, frequency filters, compression, and aliasing.\nOpen in Colab\nlab-05-fourier-analysis-frequency.ipynb\n\n\n6\nConvolution, Filtering, and Local Operators\nConvolution/correlation, local filters, separability, derivative filters, stride, dilation, and CNN-style filter banks.\nOpen in Colab\nlab-06-convolution-filtering-local-operators.ipynb\n\n\n7\nEdges, Corners, and Local Features\nGradients, Canny-style edges, structure tensor, Harris/Shi–Tomasi corners, descriptors, and matching.\nOpen in Colab\nlab-07-edges-corners-local-features.ipynb\n\n\n8\nImage Segmentation as Optimization\nMasks, Otsu thresholding, IoU/Dice, Gaussian mixtures, unary terms, smoothness, and segmentation losses.\nOpen in Colab\nlab-08-segmentation-as-optimization.ipynb\n\n\n9\nMorphology and Shape\nDilation, erosion, opening, closing, connected components, distance transforms, skeletons, and shape descriptors.\nOpen in Colab\nlab-09-morphology-and-shape.ipynb\n\n\n10\nCurves, Surfaces, and Level Sets\nParametric/implicit curves, curvature, signed distance functions, active contours, and 3D level sets.\nOpen in Colab\nlab-10-curves-surfaces-level-sets.ipynb\n\n\n11\nOptical Flow and Motion\nBrightness constancy, aperture problem, Lucas–Kanade flow, Horn–Schunck regularization, warping, and flow metrics.\nOpen in Colab\nlab-11-optical-flow-and-motion.ipynb\n\n\n12\nCameras as Maps\nPinhole cameras, homogeneous coordinates, projection matrices, back-projection rays, vanishing points, and distortion.\nOpen in Colab\nlab-12-cameras-as-maps.ipynb\n\n\n13\nCamera Calibration\nCheckerboards, homographies, intrinsic/extrinsic recovery, distortion, reprojection error, and calibration uncertainty.\nOpen in Colab\nlab-13-camera-calibration.ipynb\n\n\n14\nEpipolar Geometry\nFundamental/essential matrices, epipolar lines, eight-point estimation, Sampson error, RANSAC, and pose ambiguity.\nOpen in Colab\nlab-14-epipolar-geometry.ipynb\n\n\n15\nStereo Vision and Depth\nRectified stereo, disparity, depth uncertainty, matching costs, cost volumes, subpixel disparity, and photometric loss.\nOpen in Colab\nlab-15-stereo-vision-and-depth.ipynb\n\n\n16\nStructure from Motion\nFeature tracks, multi-view triangulation, PnP, gauge ambiguity, factorization, and simplified bundle adjustment.\nOpen in Colab\nlab-16-structure-from-motion.ipynb\n\n\n17\nBundle Adjustment\nReprojection residuals, Gauss–Newton/LM, sparse Jacobians, Schur complement, robust loss, and uncertainty.\nOpen in Colab\nlab-17-bundle-adjustment.ipynb\n\n\n18\nProbabilistic Models of Images\nImage likelihoods, priors, MAP denoising, Wiener filtering, GMM segmentation, entropy, and uncertainty.\nOpen in Colab\nlab-18-probabilistic-models-of-images.ipynb\n\n\n19\nClassification from a Mathematical View\nBayes classification, logistic/softmax regression, LDA/QDA, metrics, calibration, imbalance, and robustness.\nOpen in Colab\nlab-19-classification-mathematical-view.ipynb\n\n\n20\nRepresentation Learning\nPCA embeddings, linear probing, retrieval, clustering, invariance, autoencoders, metric learning, and masked modeling.\nOpen in Colab\nlab-20-representation-learning.ipynb\n\n\n21\nConvolutional Neural Networks\nMultichannel convolution, equivariance, pooling, receptive fields, sparse operators, residual blocks, and CNN features.\nOpen in Colab\nlab-21-convolutional-neural-networks.ipynb\n\n\n22\nTraining Vision Models\nEmpirical risk, train/validation/test splits, cross-entropy, backpropagation, optimization, regularization, augmentation, and calibration.\nOpen in Colab\nlab-22-training-vision-models.ipynb\n\n\n23\nObject Detection\nBounding boxes, IoU, anchors, target assignment, NMS, regression losses, AP, and DETR-style matching.\nOpen in Colab\nlab-23-object-detection.ipynb\n\n\n24\nSemantic and Instance Segmentation\nPixel labels, Dice/IoU, pixelwise classification, connected components, mask matching, panoptic quality, and promptable masks.\nOpen in Colab\nlab-24-semantic-instance-segmentation.ipynb\n\n\n25\nVision Transformers\nPatch tokens, positional encodings, attention, multi-head attention, transformer blocks, complexity, and dense tokens.\nOpen in Colab\nlab-25-vision-transformers.ipynb\n\n\n26\nSelf-Supervised Vision\nContrastive pairs, InfoNCE, alignment/uniformity, collapse diagnostics, Barlow Twins, VICReg, BYOL intuition, and masked modeling.\nOpen in Colab\nlab-26-self-supervised-vision.ipynb\n\n\n27\nVision-Language Models\nImage-text pairs, two-tower encoders, CLIP-style loss, zero-shot classification, retrieval metrics, and cross-attention.\nOpen in Colab\nlab-27-vision-language-models.ipynb\n\n\n28\nPromptable Segmentation and Foundation Models\nPoint/box/mask prompts, prompt-conditioned masks, mask ranking, attention, prompt-efficiency, and calibration.\nOpen in Colab\nlab-28-promptable-segmentation-foundation-models.ipynb\n\n\n29\nDiffusion Models for Images\nGaussian noising, DDPM/DDIM sampling, parameterizations, classifier-free guidance, latent diffusion, and inpainting.\nOpen in Colab\nlab-29-diffusion-models-for-images.ipynb\n\n\n30\nVision in the Age of Multimodal AI\nMultimodal spaces, fusion, retrieval, VQA, captioning, video/3D tokens, calibration, hallucination-risk auditing, and deployment.\nOpen in Colab\nlab-30-vision-age-multimodal-ai.ipynb",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Computer Labs</span>"
+    ]
+  },
+  {
+    "objectID": "labs-summary.html#suggested-learning-paths",
+    "href": "labs-summary.html#suggested-learning-paths",
+    "title": "Computer Labs",
+    "section": "Suggested learning paths",
+    "text": "Suggested learning paths\n\nFull course path\nComplete Labs 1–30 in order. This path follows the full mathematical development from pixels and geometry to modern multimodal vision AI.\n\n\nClassical computer vision path\nComplete Labs 1–18. This path emphasizes image formation, filtering, local features, segmentation, geometry, stereo, structure from motion, optimization, and probabilistic image models.\n\n\nModern AI vision path\nComplete Labs 19–30. This path emphasizes classification, representation learning, CNNs, training methods, object detection, segmentation, transformers, self-supervised learning, vision-language models, promptable foundation models, diffusion, and multimodal AI.\n\n\nGeometry-focused path\nComplete Labs 11–17. This path is useful for students interested in camera geometry, 3D reconstruction, robotics, autonomous systems, and geometric deep learning.\n\n\nFoundation-model path\nComplete Labs 25–30. This path is useful for students interested in vision transformers, self-supervised learning, CLIP-style models, promptable segmentation, diffusion models, and multimodal systems.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Computer Labs</span>"
+    ]
+  },
+  {
+    "objectID": "labs-summary.html#expected-prerequisites",
+    "href": "labs-summary.html#expected-prerequisites",
+    "title": "Computer Labs",
+    "section": "Expected prerequisites",
+    "text": "Expected prerequisites\nStudents should be comfortable with basic Python, NumPy arrays, matrix multiplication, elementary probability, derivatives, and optimization. The notebooks review the essential ideas before using them.\nThe labs intentionally avoid heavy external dependencies when possible. Most labs use only common Colab packages such as NumPy, SciPy, Matplotlib, and scikit-learn. A few optional deep-learning sections may use TensorFlow or PyTorch, depending on the topic.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Computer Labs</span>"
+    ]
+  },
+  {
+    "objectID": "labs-summary.html#repository-organization",
+    "href": "labs-summary.html#repository-organization",
+    "title": "Computer Labs",
+    "section": "Repository organization",
+    "text": "Repository organization\nThe recommended repository layout is:\nBook-MathCV/\n├── index.qmd\n├── introduction.qmd\n├── labs-summary.qmd\n├── chapters/\n│   ├── chapter-01-....qmd\n│   ├── chapter-02-....qmd\n│   └── ...\n└── labs/\n    ├── README.md\n    ├── lab-01-what-is-computer-vision.ipynb\n    ├── lab-02-pixels-coordinates-color.ipynb\n    └── ...",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Computer Labs</span>"
+    ]
+  },
+  {
+    "objectID": "labs-summary.html#instructor-notes",
+    "href": "labs-summary.html#instructor-notes",
+    "title": "Computer Labs",
+    "section": "Instructor notes",
+    "text": "Instructor notes\nThese labs can be assigned in several formats:\n\nReading companion: students complete one lab after each chapter.\nWeekly computer lab: students complete selected labs in class and finish exercises independently.\nProject preparation: students use the mini-project sections to build final project proposals.\nIndependent study: students follow the notebook sequence and use the AI-assisted prompts for self-explanation.\n\nFor public GitHub hosting, make sure the notebook files are committed under labs/ on the main branch. The Colab links above assume that exact location.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Computer Labs</span>"
+    ]
+  }
+]

@@ -1,0 +1,95 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "The Mathematics of Modern Computer Vision"
+  subtitle: "From Pixels and Projective Geometry to Transformers and Diffusion Models"
+  author: "He Wang"
+  date: today
+  site-url: "https://wanghemath.github.io/Book-MathCV/"
+  repo-url: "https://github.com/wanghemath/Book-MathCV"
+  repo-actions: [edit, issue]
+  downloads: [pdf]
+  search: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - introduction.qmd
+    - roadmap.qmd
+    - labs-summary.qmd
+    - part: "Part I. Images as Mathematical Objects"
+      chapters:
+        - chapters/chapter-01-what-is-computer-vision.qmd
+        - chapters/chapter-02-pixels-coordinates-color.qmd
+        - chapters/chapter-03-images-as-functions.qmd
+        - chapters/chapter-04-linear-algebra-of-images.qmd
+        - chapters/chapter-05-fourier-analysis-frequency.qmd
+    - part: "Part II. Classical Vision: Geometry and Variational Thinking"
+      chapters:
+        - chapters/chapter-06-convolution-filtering-local-operators.qmd
+        - chapters/chapter-07-edges-corners-local-features.qmd
+        - chapters/chapter-08-segmentation-as-optimization.qmd
+        - chapters/chapter-09-morphology-and-shape.qmd
+        - chapters/chapter-10-curves-surfaces-level-sets.qmd
+        - chapters/chapter-11-optical-flow-and-motion.qmd
+    - part: "Part III. Projective Geometry and 3D Vision"
+      chapters:
+        - chapters/chapter-12-cameras-as-maps.qmd
+        - chapters/chapter-13-camera-calibration.qmd
+        - chapters/chapter-14-epipolar-geometry.qmd
+        - chapters/chapter-15-stereo-vision-and-depth.qmd
+        - chapters/chapter-16-structure-from-motion.qmd
+        - chapters/chapter-17-bundle-adjustment.qmd
+    - part: "Part IV. Probability, Statistics, and Learning for Vision"
+      chapters:
+        - chapters/chapter-18-probabilistic-models-of-images.qmd
+        - chapters/chapter-19-classification-mathematical-view.qmd
+        - chapters/chapter-20-representation-learning.qmd
+        - chapters/chapter-21-convolutional-neural-networks.qmd
+        - chapters/chapter-22-training-vision-models.qmd
+        - chapters/chapter-23-object-detection.qmd
+        - chapters/chapter-24-semantic-instance-segmentation.qmd
+    - part: "Part V. Modern Vision: Transformers, Foundation Models, and Generative Models"
+      chapters:
+        - chapters/chapter-25-vision-transformers.qmd
+        - chapters/chapter-26-self-supervised-vision.qmd
+        - chapters/chapter-27-vision-language-models.qmd
+        - chapters/chapter-28-promptable-segmentation-foundation-models.qmd
+        - chapters/chapter-29-diffusion-models-for-images.qmd
+        - chapters/chapter-30-vision-age-of-multimodal-ai.qmd
+    - appendices/notation.qmd
+    - final-projects.qmd
+    - appendices/python-reference.qmd
+    - references.qmd
+
+bibliography: references.bib
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: assets/styles.scss
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: false
+    code-tools: true
+    include-in-header:
+      text: |
+        <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    include-after-body: assets/cv-interactives-inline.html
+  pdf:
+    documentclass: scrreprt
+    toc: true
+    number-sections: true
+    colorlinks: true
+    geometry:
+      - margin=1in
+
+execute:
+  freeze: auto
+  warning: false
+  message: false
+
+editor: visual

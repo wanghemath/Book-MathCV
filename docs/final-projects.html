@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Final Projects – The Mathematics of Modern Computer Vision</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./appendices/python-reference.html" rel="next">
+<link href="./appendices/notation.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-aa873432a3c62897e6c2091c0d30a948.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="assets/styles.scss">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./final-projects.html">Final Projects</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">The Mathematics of Modern Computer Vision</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/wanghemath/Book-MathCV" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./The-Mathematics-of-Modern-Computer-Vision.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./roadmap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Roadmap</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./labs-summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Computer Labs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I. Images as Mathematical Objects</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-01-what-is-computer-vision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What Is Computer Vision?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-02-pixels-coordinates-color.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Pixels, Coordinates, and Color Spaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-03-images-as-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Images as Functions on Domains</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-04-linear-algebra-of-images.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Linear Algebra of Images</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-05-fourier-analysis-frequency.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Fourier Analysis and Frequency</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II. Classical Vision: Geometry and Variational Thinking</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-06-convolution-filtering-local-operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Convolution, Filtering, and Local Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-07-edges-corners-local-features.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Edges, Corners, and Local Features</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-08-segmentation-as-optimization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Image Segmentation as Optimization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-09-morphology-and-shape.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Morphology and Shape</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-10-curves-surfaces-level-sets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Curves, Surfaces, and Level Sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-11-optical-flow-and-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Optical Flow and Motion</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III. Projective Geometry and 3D Vision</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-12-cameras-as-maps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Cameras as Maps</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-13-camera-calibration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Camera Calibration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-14-epipolar-geometry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Epipolar Geometry</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-15-stereo-vision-and-depth.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Stereo Vision and Depth</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-16-structure-from-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Structure from Motion</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-17-bundle-adjustment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Bundle Adjustment</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV. Probability, Statistics, and Learning for Vision</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-18-probabilistic-models-of-images.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Probabilistic Models of Images</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-19-classification-mathematical-view.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Classification from a Mathematical View</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-20-representation-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 20. Representation Learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-21-convolutional-neural-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 21. Convolutional Neural Networks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-22-training-vision-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 22. Training Vision Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-23-object-detection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 23. Object Detection</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-24-semantic-instance-segmentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 24. Semantic and Instance Segmentation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V. Modern Vision: Transformers, Foundation Models, and Generative Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-25-vision-transformers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 25. Vision Transformers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-26-self-supervised-vision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Chapter 26. Self-Supervised Vision</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-27-vision-language-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Vision-Language Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-28-promptable-segmentation-foundation-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Promptable Segmentation and Foundation Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-29-diffusion-models-for-images.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Diffusion Models for Images</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-30-vision-age-of-multimodal-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Vision in the Age of Multimodal AI</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notation and Mathematical Conventions</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./final-projects.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Final Projects</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/python-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Python Reference for Computer Vision Labs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">References</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#project-philosophy" id="toc-project-philosophy" class="nav-link active" data-scroll-target="#project-philosophy">Project Philosophy</a></li>
+  <li><a href="#required-deliverables" id="toc-required-deliverables" class="nav-link" data-scroll-target="#required-deliverables">Required Deliverables</a></li>
+  <li><a href="#suggested-repository-structure" id="toc-suggested-repository-structure" class="nav-link" data-scroll-target="#suggested-repository-structure">Suggested Repository Structure</a></li>
+  <li><a href="#proposal-template" id="toc-proposal-template" class="nav-link" data-scroll-target="#proposal-template">Proposal Template</a>
+  <ul class="collapse">
+  <li><a href="#project-title" id="toc-project-title" class="nav-link" data-scroll-target="#project-title">1. Project Title</a></li>
+  <li><a href="#main-question" id="toc-main-question" class="nav-link" data-scroll-target="#main-question">2. Main Question</a></li>
+  <li><a href="#mathematical-background" id="toc-mathematical-background" class="nav-link" data-scroll-target="#mathematical-background">3. Mathematical Background</a></li>
+  <li><a href="#dataset-or-synthetic-data" id="toc-dataset-or-synthetic-data" class="nav-link" data-scroll-target="#dataset-or-synthetic-data">4. Dataset or Synthetic Data</a></li>
+  <li><a href="#planned-experiments" id="toc-planned-experiments" class="nav-link" data-scroll-target="#planned-experiments">5. Planned Experiments</a></li>
+  <li><a href="#expected-results-and-risks" id="toc-expected-results-and-risks" class="nav-link" data-scroll-target="#expected-results-and-risks">6. Expected Results and Risks</a></li>
+  </ul></li>
+  <li><a href="#report-template" id="toc-report-template" class="nav-link" data-scroll-target="#report-template">Report Template</a></li>
+  <li><a href="#presentation-format" id="toc-presentation-format" class="nav-link" data-scroll-target="#presentation-format">Presentation Format</a></li>
+  <li><a href="#evaluation-rubric" id="toc-evaluation-rubric" class="nav-link" data-scroll-target="#evaluation-rubric">Evaluation Rubric</a></li>
+  <li><a href="#milestones" id="toc-milestones" class="nav-link" data-scroll-target="#milestones">Milestones</a></li>
+  <li><a href="#project-themes" id="toc-project-themes" class="nav-link" data-scroll-target="#project-themes">Project Themes</a>
+  <ul class="collapse">
+  <li><a href="#theme-a.-images-as-mathematical-objects" id="toc-theme-a.-images-as-mathematical-objects" class="nav-link" data-scroll-target="#theme-a.-images-as-mathematical-objects">Theme A. Images as Mathematical Objects</a></li>
+  <li><a href="#theme-b.-classical-operators-shape-and-motion" id="toc-theme-b.-classical-operators-shape-and-motion" class="nav-link" data-scroll-target="#theme-b.-classical-operators-shape-and-motion">Theme B. Classical Operators, Shape, and Motion</a></li>
+  <li><a href="#theme-c.-geometry-and-3d-vision" id="toc-theme-c.-geometry-and-3d-vision" class="nav-link" data-scroll-target="#theme-c.-geometry-and-3d-vision">Theme C. Geometry and 3D Vision</a></li>
+  <li><a href="#theme-d.-probability-learning-detection-and-segmentation" id="toc-theme-d.-probability-learning-detection-and-segmentation" class="nav-link" data-scroll-target="#theme-d.-probability-learning-detection-and-segmentation">Theme D. Probability, Learning, Detection, and Segmentation</a></li>
+  <li><a href="#theme-e.-modern-vision-ai" id="toc-theme-e.-modern-vision-ai" class="nav-link" data-scroll-target="#theme-e.-modern-vision-ai">Theme E. Modern Vision AI</a></li>
+  </ul></li>
+  <li><a href="#dataset-suggestions" id="toc-dataset-suggestions" class="nav-link" data-scroll-target="#dataset-suggestions">Dataset Suggestions</a></li>
+  <li><a href="#reproducibility-expectations" id="toc-reproducibility-expectations" class="nav-link" data-scroll-target="#reproducibility-expectations">Reproducibility Expectations</a></li>
+  <li><a href="#responsible-use-and-ethics" id="toc-responsible-use-and-ethics" class="nav-link" data-scroll-target="#responsible-use-and-ethics">Responsible Use and Ethics</a></li>
+  <li><a href="#ai-assisted-work-policy" id="toc-ai-assisted-work-policy" class="nav-link" data-scroll-target="#ai-assisted-work-policy">AI-Assisted Work Policy</a></li>
+  <li><a href="#mini-rubric-for-self-assessment" id="toc-mini-rubric-for-self-assessment" class="nav-link" data-scroll-target="#mini-rubric-for-self-assessment">Mini-Rubric for Self-Assessment</a></li>
+  <li><a href="#example-project-abstracts" id="toc-example-project-abstracts" class="nav-link" data-scroll-target="#example-project-abstracts">Example Project Abstracts</a>
+  <ul class="collapse">
+  <li><a href="#example-1.-stereo-depth-and-disparity-uncertainty" id="toc-example-1.-stereo-depth-and-disparity-uncertainty" class="nav-link" data-scroll-target="#example-1.-stereo-depth-and-disparity-uncertainty">Example 1. Stereo Depth and Disparity Uncertainty</a></li>
+  <li><a href="#example-2.-segmentation-metrics-under-boundary-perturbations" id="toc-example-2.-segmentation-metrics-under-boundary-perturbations" class="nav-link" data-scroll-target="#example-2.-segmentation-metrics-under-boundary-perturbations">Example 2. Segmentation Metrics Under Boundary Perturbations</a></li>
+  <li><a href="#example-3.-patch-embeddings-and-attention-in-a-small-vision-transformer" id="toc-example-3.-patch-embeddings-and-attention-in-a-small-vision-transformer" class="nav-link" data-scroll-target="#example-3.-patch-embeddings-and-attention-in-a-small-vision-transformer">Example 3. Patch Embeddings and Attention in a Small Vision Transformer</a></li>
+  </ul></li>
+  <li><a href="#final-submission-checklist" id="toc-final-submission-checklist" class="nav-link" data-scroll-target="#final-submission-checklist">Final Submission Checklist</a></li>
+  <li><a href="#closing-advice" id="toc-closing-advice" class="nav-link" data-scroll-target="#closing-advice">Closing Advice</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/wanghemath/Book-MathCV/edit/main/final-projects.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wanghemath/Book-MathCV/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Final Projects</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="hero-box">
+<p>A final project for <em>The Mathematics of Modern Computer Vision</em> should combine mathematical explanation, computational experimentation, and clear visual evidence. The goal is not only to run a model, but to explain why the method works, what assumptions it makes, where it fails, and how the mathematics appears in the implementation.</p>
+</div>
+<p>The final project is the capstone of the book. It asks students to take one theme from computer vision and study it as a complete mathematical-computational investigation. A good project should connect at least three layers:</p>
+<p><span class="math display">\[
+\text{mathematical model}
+\longrightarrow
+\text{algorithm or architecture}
+\longrightarrow
+\text{experiment and interpretation}.
+\]</span></p>
+<p>Students may work individually or in small teams, depending on the course format. Every project should produce a reproducible notebook, a written report, and a short presentation.</p>
+<section id="project-philosophy" class="level2">
+<h2 class="anchored" data-anchor-id="project-philosophy">Project Philosophy</h2>
+<p>Computer vision projects often become purely empirical: download a dataset, train a model, and report an accuracy number. In this book, the project should go deeper. Students should ask:</p>
+<ol type="1">
+<li>What is the mathematical object being studied?</li>
+<li>What assumptions are built into the model or algorithm?</li>
+<li>What loss function, metric, or optimization problem is being solved?</li>
+<li>What visual evidence supports the result?</li>
+<li>What failure cases reveal the limitations of the method?</li>
+<li>How does the project connect to the broader development of modern vision?</li>
+</ol>
+<p>For example, an object detection project should not only report mean average precision. It should explain bounding-box parameterizations, IoU, non-maximum suppression or set prediction, confidence calibration, localization errors, and qualitative failure modes. A stereo project should not only show depth maps. It should explain disparity, triangulation, uncertainty, cost volumes, smoothness assumptions, and where the correspondence problem breaks down.</p>
+</section>
+<section id="required-deliverables" class="level2">
+<h2 class="anchored" data-anchor-id="required-deliverables">Required Deliverables</h2>
+<p>Each final project should include the following components.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Deliverable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Proposal</strong></td>
+<td>A short description of the question, dataset, mathematical methods, planned experiments, and expected challenges.</td>
+</tr>
+<tr class="even">
+<td><strong>Reproducible notebook</strong></td>
+<td>A Colab-ready or local Jupyter notebook containing all code needed to reproduce the main experiments.</td>
+</tr>
+<tr class="odd">
+<td><strong>Written report</strong></td>
+<td>A polished report explaining the mathematical background, method, experiments, results, limitations, and conclusions.</td>
+</tr>
+<tr class="even">
+<td><strong>Presentation</strong></td>
+<td>A short presentation with motivation, method, visual results, failure cases, and lessons learned.</td>
+</tr>
+<tr class="odd">
+<td><strong>Repository folder</strong></td>
+<td>A clean project folder with code, report, figures, and instructions.</td>
+</tr>
+</tbody>
+</table>
+<p>A project does not need to be large to be excellent. A small project with careful mathematics, clean experiments, and honest analysis is better than a large project with unclear assumptions and unreproducible code.</p>
+</section>
+<section id="suggested-repository-structure" class="level2">
+<h2 class="anchored" data-anchor-id="suggested-repository-structure">Suggested Repository Structure</h2>
+<p>Students should organize their work in a reproducible structure such as:</p>
+<pre class="text"><code>final-project/
+├── README.md
+├── report.qmd
+├── presentation.pdf
+├── notebooks/
+│   └── final-project.ipynb
+├── src/
+│   ├── data.py
+│   ├── models.py
+│   └── metrics.py
+├── figures/
+│   ├── example-inputs.png
+│   ├── main-results.png
+│   └── failure-cases.png
+└── data/
+    └── README.md</code></pre>
+<p>Large datasets should usually <strong>not</strong> be committed to GitHub. Instead, include download instructions, links to public datasets, or code that loads the data in Colab. The project should clearly explain how another student can reproduce the main results.</p>
+</section>
+<section id="proposal-template" class="level2">
+<h2 class="anchored" data-anchor-id="proposal-template">Proposal Template</h2>
+<p>A project proposal should be one to two pages. It should answer the following questions.</p>
+<section id="project-title" class="level3">
+<h3 class="anchored" data-anchor-id="project-title">1. Project Title</h3>
+<p>Choose a title that is specific and mathematical. For example:</p>
+<ul>
+<li><em>Stereo Matching and Depth Uncertainty from Synthetic Rectified Image Pairs</em></li>
+<li><em>Patch Embeddings and Attention Maps in a Small Vision Transformer</em></li>
+<li><em>Dice Loss, Boundary Error, and Failure Modes in Binary Segmentation</em></li>
+</ul>
+</section>
+<section id="main-question" class="level3">
+<h3 class="anchored" data-anchor-id="main-question">2. Main Question</h3>
+<p>State the central question in one paragraph. Examples:</p>
+<ul>
+<li>How does disparity error affect depth error in stereo vision?</li>
+<li>How do augmentation choices affect contrastive image representations?</li>
+<li>How do IoU, Dice, and boundary F1 reward different kinds of segmentation predictions?</li>
+<li>How does attention change when patch size or positional encoding changes?</li>
+</ul>
+</section>
+<section id="mathematical-background" class="level3">
+<h3 class="anchored" data-anchor-id="mathematical-background">3. Mathematical Background</h3>
+<p>List the main mathematical concepts from the book. Include equations where appropriate, such as:</p>
+<p><span class="math display">\[
+\operatorname{IoU}(A,B)=\frac{|A\cap B|}{|A\cup B|},
+\qquad
+\operatorname{Dice}(A,B)=\frac{2|A\cap B|}{|A|+|B|}.
+\]</span></p>
+<p>or</p>
+<p><span class="math display">\[
+Z = \frac{fb}{d},
+\qquad
+\Delta Z \approx \left|\frac{\partial Z}{\partial d}\right|\Delta d
+= \frac{fb}{d^2}\Delta d.
+\]</span></p>
+</section>
+<section id="dataset-or-synthetic-data" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-or-synthetic-data">4. Dataset or Synthetic Data</h3>
+<p>Explain whether the project uses:</p>
+<ul>
+<li>a public dataset;</li>
+<li>a small curated image collection;</li>
+<li>synthetic images generated by code;</li>
+<li>outputs from earlier labs;</li>
+<li>a combination of real and synthetic data.</li>
+</ul>
+<p>Synthetic data is encouraged when it makes the mathematics clearer. For example, synthetic camera geometry, synthetic segmentation masks, or synthetic motion fields allow students to know the ground truth exactly.</p>
+</section>
+<section id="planned-experiments" class="level3">
+<h3 class="anchored" data-anchor-id="planned-experiments">5. Planned Experiments</h3>
+<p>Describe three to five experiments. Each experiment should have a clear purpose. For example:</p>
+<ul>
+<li>Compare Gaussian smoothing levels before edge detection.</li>
+<li>Measure how calibration error changes when checkerboard poses are less diverse.</li>
+<li>Compare PCA features, CNN features, and ViT-style patch features for classification.</li>
+<li>Evaluate segmentation masks with IoU, Dice, boundary F1, and qualitative overlays.</li>
+</ul>
+</section>
+<section id="expected-results-and-risks" class="level3">
+<h3 class="anchored" data-anchor-id="expected-results-and-risks">6. Expected Results and Risks</h3>
+<p>Explain what you expect to learn and what could go wrong. Examples:</p>
+<ul>
+<li>The dataset may be too small for deep training.</li>
+<li>The synthetic task may be too easy unless noise or occlusion is added.</li>
+<li>The metric may not reflect perceptual quality.</li>
+<li>The model may overfit, requiring a smaller architecture or stronger regularization.</li>
+</ul>
+</section>
+</section>
+<section id="report-template" class="level2">
+<h2 class="anchored" data-anchor-id="report-template">Report Template</h2>
+<p>The final report should be written as a short research-style article. A recommended structure is:</p>
+<ol type="1">
+<li><strong>Abstract.</strong> A concise summary of the question, method, result, and conclusion.</li>
+<li><strong>Introduction.</strong> Motivation and connection to computer vision.</li>
+<li><strong>Mathematical Background.</strong> Definitions, equations, assumptions, and relevant theory.</li>
+<li><strong>Method.</strong> Algorithm, model, loss function, metrics, and implementation choices.</li>
+<li><strong>Experiments.</strong> Dataset, preprocessing, experimental design, and baselines.</li>
+<li><strong>Results.</strong> Tables, figures, visualizations, and quantitative metrics.</li>
+<li><strong>Failure Cases.</strong> Examples where the method performs poorly and why.</li>
+<li><strong>Discussion.</strong> Interpretation, limitations, possible improvements, and relation to the book.</li>
+<li><strong>Conclusion.</strong> Main lessons learned.</li>
+<li><strong>References.</strong> Books, papers, documentation, and datasets used.</li>
+</ol>
+<p>The report should include mathematical notation, but the notation should support the explanation. Avoid long derivations unless they are central to the project.</p>
+</section>
+<section id="presentation-format" class="level2">
+<h2 class="anchored" data-anchor-id="presentation-format">Presentation Format</h2>
+<p>A short final presentation can follow this structure:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Slide</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>Title, team members, and project question.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>Motivation and computer vision task.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>Mathematical model or key equation.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>Algorithm, architecture, or pipeline.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>Dataset or synthetic data generation.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>Main quantitative result.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td>Visual results.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td>Failure cases and limitations.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td>What you learned mathematically.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td>Future directions.</td>
+</tr>
+</tbody>
+</table>
+<p>The presentation should emphasize visual evidence. Show images, masks, attention maps, depth maps, flow fields, correspondences, or generated samples whenever possible.</p>
+</section>
+<section id="evaluation-rubric" class="level2">
+<h2 class="anchored" data-anchor-id="evaluation-rubric">Evaluation Rubric</h2>
+<p>A suggested grading rubric is below.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th style="text-align: right;">Weight</th>
+<th>Excellent work demonstrates</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Mathematical understanding</strong></td>
+<td style="text-align: right;">25%</td>
+<td>Clear definitions, correct equations, explicit assumptions, and strong connection to book concepts.</td>
+</tr>
+<tr class="even">
+<td><strong>Computational implementation</strong></td>
+<td style="text-align: right;">20%</td>
+<td>Clean, reproducible code; appropriate algorithms; correct metrics; readable notebooks.</td>
+</tr>
+<tr class="odd">
+<td><strong>Experimental design</strong></td>
+<td style="text-align: right;">20%</td>
+<td>Meaningful baselines, controlled comparisons, useful ablations, and fair interpretation.</td>
+</tr>
+<tr class="even">
+<td><strong>Visual and quantitative analysis</strong></td>
+<td style="text-align: right;">15%</td>
+<td>Strong figures, overlays, plots, metrics, and failure-case analysis.</td>
+</tr>
+<tr class="odd">
+<td><strong>Communication</strong></td>
+<td style="text-align: right;">15%</td>
+<td>Clear report and presentation, well-organized explanations, and appropriate citations.</td>
+</tr>
+<tr class="even">
+<td><strong>Originality and reflection</strong></td>
+<td style="text-align: right;">5%</td>
+<td>Thoughtful extensions, creative choices, or honest discussion of limitations.</td>
+</tr>
+</tbody>
+</table>
+<p>The rubric can be adjusted for different course levels. In a mathematically oriented course, the mathematical understanding component may be increased. In a project-based AI course, the implementation and experimental design components may be increased.</p>
+</section>
+<section id="milestones" class="level2">
+<h2 class="anchored" data-anchor-id="milestones">Milestones</h2>
+<p>For a semester course, the project can be developed through four milestones.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Week</th>
+<th>Milestone</th>
+<th>Expected output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td>Topic selection</td>
+<td>One paragraph with project question and possible dataset.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td>Proposal</td>
+<td>One to two pages with mathematical background and experiment plan.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td>Prototype</td>
+<td>Working notebook with data loading, initial method, and first figures.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">13</td>
+<td>Draft report</td>
+<td>Nearly complete report with results and failure cases.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">14</td>
+<td>Final submission</td>
+<td>Report, notebook, presentation, and repository folder.</td>
+</tr>
+</tbody>
+</table>
+<p>For independent study, students can use the same milestones at their own pace.</p>
+</section>
+<section id="project-themes" class="level2">
+<h2 class="anchored" data-anchor-id="project-themes">Project Themes</h2>
+<p>The following project themes are organized by the five parts of the book.</p>
+<section id="theme-a.-images-as-mathematical-objects" class="level3">
+<h3 class="anchored" data-anchor-id="theme-a.-images-as-mathematical-objects">Theme A. Images as Mathematical Objects</h3>
+<p>These projects connect to Chapters 1–5 and Labs 1–5.</p>
+<section id="project-a1.-sampling-aliasing-and-anti-aliasing" class="level4">
+<h4 class="anchored" data-anchor-id="project-a1.-sampling-aliasing-and-anti-aliasing">Project A1. Sampling, Aliasing, and Anti-Aliasing</h4>
+<p>Study how image quality changes under downsampling and interpolation. Generate images with known frequency content, downsample them with and without smoothing, and compare nearest-neighbor, bilinear, bicubic, and Fourier-based reconstructions.</p>
+<p><strong>Mathematical focus:</strong> sampling, interpolation, Fourier spectra, aliasing, reconstruction error.</p>
+<p><strong>Possible outputs:</strong> frequency plots, error curves, visual comparisons, anti-aliasing recommendations.</p>
+</section>
+<section id="project-a2.-svd-and-pca-compression-for-image-collections" class="level4">
+<h4 class="anchored" data-anchor-id="project-a2.-svd-and-pca-compression-for-image-collections">Project A2. SVD and PCA Compression for Image Collections</h4>
+<p>Compare single-image SVD compression with PCA compression across a collection of related images. Study rank, reconstruction error, energy explained, and visual artifacts.</p>
+<p><strong>Mathematical focus:</strong> singular values, projections, low-rank approximation, principal components.</p>
+<p><strong>Possible outputs:</strong> scree plots, reconstruction grids, feature-space plots, compression-quality tradeoff.</p>
+</section>
+<section id="project-a3.-color-spaces-and-illumination-robustness" class="level4">
+<h4 class="anchored" data-anchor-id="project-a3.-color-spaces-and-illumination-robustness">Project A3. Color Spaces and Illumination Robustness</h4>
+<p>Compare RGB, grayscale, HSV, Lab-style coordinates, and normalized color features for a simple visual task such as object/background separation.</p>
+<p><strong>Mathematical focus:</strong> coordinate transformations, normalization, histograms, invariance.</p>
+<p><strong>Possible outputs:</strong> color histograms, segmentation masks, metric comparisons under lighting changes.</p>
+</section>
+</section>
+<section id="theme-b.-classical-operators-shape-and-motion" class="level3">
+<h3 class="anchored" data-anchor-id="theme-b.-classical-operators-shape-and-motion">Theme B. Classical Operators, Shape, and Motion</h3>
+<p>These projects connect to Chapters 6–11 and Labs 6–11.</p>
+<section id="project-b1.-edge-detection-under-noise-and-blur" class="level4">
+<h4 class="anchored" data-anchor-id="project-b1.-edge-detection-under-noise-and-blur">Project B1. Edge Detection Under Noise and Blur</h4>
+<p>Study Sobel, Prewitt, Laplacian, Difference-of-Gaussians, and Canny-style edge detection under controlled noise and blur.</p>
+<p><strong>Mathematical focus:</strong> convolution, gradients, scale-space, thresholds, non-maximum suppression.</p>
+<p><strong>Possible outputs:</strong> precision-recall curves for edge maps, qualitative edge overlays, sensitivity plots.</p>
+</section>
+<section id="project-b2.-segmentation-metrics-and-shape-errors" class="level4">
+<h4 class="anchored" data-anchor-id="project-b2.-segmentation-metrics-and-shape-errors">Project B2. Segmentation Metrics and Shape Errors</h4>
+<p>Create synthetic masks and perturb them by translation, boundary noise, holes, missing components, and merged objects. Compare IoU, Dice, boundary F1, connected-component counts, and Hausdorff-style distances.</p>
+<p><strong>Mathematical focus:</strong> sets, masks, morphology, topology of components, metric behavior.</p>
+<p><strong>Possible outputs:</strong> metric tables, mask overlays, examples where metrics disagree.</p>
+</section>
+<section id="project-b3.-optical-flow-from-brightness-constancy" class="level4">
+<h4 class="anchored" data-anchor-id="project-b3.-optical-flow-from-brightness-constancy">Project B3. Optical Flow from Brightness Constancy</h4>
+<p>Implement Lucas–Kanade or Horn–Schunck optical flow on synthetic image sequences with known motion. Study the aperture problem, conditioning, smoothing, and endpoint error.</p>
+<p><strong>Mathematical focus:</strong> brightness constancy, local least squares, regularization, warping.</p>
+<p><strong>Possible outputs:</strong> flow visualizations, endpoint-error maps, conditioning diagnostics.</p>
+</section>
+<section id="project-b4.-active-contours-and-level-sets" class="level4">
+<h4 class="anchored" data-anchor-id="project-b4.-active-contours-and-level-sets">Project B4. Active Contours and Level Sets</h4>
+<p>Implement a simple contour evolution method for synthetic image segmentation. Compare edge-based and region-based energies.</p>
+<p><strong>Mathematical focus:</strong> curves, signed distance functions, curvature, variational energy.</p>
+<p><strong>Possible outputs:</strong> contour evolution plots, convergence curves, failure cases near weak boundaries.</p>
+</section>
+</section>
+<section id="theme-c.-geometry-and-3d-vision" class="level3">
+<h3 class="anchored" data-anchor-id="theme-c.-geometry-and-3d-vision">Theme C. Geometry and 3D Vision</h3>
+<p>These projects connect to Chapters 12–17 and Labs 12–17.</p>
+<section id="project-c1.-camera-calibration-from-synthetic-checkerboards" class="level4">
+<h4 class="anchored" data-anchor-id="project-c1.-camera-calibration-from-synthetic-checkerboards">Project C1. Camera Calibration from Synthetic Checkerboards</h4>
+<p>Generate synthetic checkerboard views with known camera parameters. Estimate intrinsics and extrinsics using homographies or reprojection minimization. Study how accuracy changes with noise and pose diversity.</p>
+<p><strong>Mathematical focus:</strong> homographies, intrinsic matrix, extrinsic parameters, reprojection error, conditioning.</p>
+<p><strong>Possible outputs:</strong> calibration residual plots, estimated vs.&nbsp;true parameters, uncertainty discussion.</p>
+</section>
+<section id="project-c2.-epipolar-geometry-and-ransac" class="level4">
+<h4 class="anchored" data-anchor-id="project-c2.-epipolar-geometry-and-ransac">Project C2. Epipolar Geometry and RANSAC</h4>
+<p>Generate two-view correspondences with outliers. Estimate the fundamental matrix using the normalized eight-point algorithm and RANSAC. Compare algebraic, geometric, and Sampson residuals.</p>
+<p><strong>Mathematical focus:</strong> homogeneous coordinates, epipolar constraint, rank constraint, robust estimation.</p>
+<p><strong>Possible outputs:</strong> epipolar-line visualizations, inlier/outlier plots, residual histograms.</p>
+</section>
+<section id="project-c3.-stereo-depth-and-uncertainty" class="level4">
+<h4 class="anchored" data-anchor-id="project-c3.-stereo-depth-and-uncertainty">Project C3. Stereo Depth and Uncertainty</h4>
+<p>Construct rectified stereo pairs from synthetic scenes and recover disparity and depth. Analyze how disparity noise affects depth uncertainty.</p>
+<p><strong>Mathematical focus:</strong> disparity, triangulation, inverse depth, uncertainty propagation, matching costs.</p>
+<p><strong>Possible outputs:</strong> disparity maps, depth maps, uncertainty maps, cost-volume slices.</p>
+</section>
+<section id="project-c4.-tiny-structure-from-motion-pipeline" class="level4">
+<h4 class="anchored" data-anchor-id="project-c4.-tiny-structure-from-motion-pipeline">Project C4. Tiny Structure from Motion Pipeline</h4>
+<p>Build a small synthetic multi-view reconstruction pipeline: generate cameras and 3D points, project to images, add noise, triangulate, and refine using bundle adjustment.</p>
+<p><strong>Mathematical focus:</strong> projection matrices, feature tracks, gauge freedom, nonlinear least squares, sparse Jacobians.</p>
+<p><strong>Possible outputs:</strong> reconstructed point clouds, reprojection error before/after refinement, camera-pose plots.</p>
+</section>
+</section>
+<section id="theme-d.-probability-learning-detection-and-segmentation" class="level3">
+<h3 class="anchored" data-anchor-id="theme-d.-probability-learning-detection-and-segmentation">Theme D. Probability, Learning, Detection, and Segmentation</h3>
+<p>These projects connect to Chapters 18–24 and Labs 18–24.</p>
+<section id="project-d1.-probabilistic-image-denoising" class="level4">
+<h4 class="anchored" data-anchor-id="project-d1.-probabilistic-image-denoising">Project D1. Probabilistic Image Denoising</h4>
+<p>Compare Gaussian, Laplace, and Poisson noise models for image denoising. Study maximum likelihood, MAP estimation, and uncertainty maps.</p>
+<p><strong>Mathematical focus:</strong> likelihoods, priors, MAP estimation, residual distributions, calibration.</p>
+<p><strong>Possible outputs:</strong> denoising comparisons, PSNR/SSIM-style metrics, residual histograms, uncertainty overlays.</p>
+</section>
+<section id="project-d2.-classical-features-vs.-learned-features-for-classification" class="level4">
+<h4 class="anchored" data-anchor-id="project-d2.-classical-features-vs.-learned-features-for-classification">Project D2. Classical Features vs.&nbsp;Learned Features for Classification</h4>
+<p>Compare raw pixels, histograms, PCA features, HOG-style features, CNN-style fixed filters, and learned representations on a small image classification task.</p>
+<p><strong>Mathematical focus:</strong> feature maps, embeddings, linear classifiers, decision boundaries, generalization.</p>
+<p><strong>Possible outputs:</strong> accuracy tables, confusion matrices, feature-space visualizations, robustness checks.</p>
+</section>
+<section id="project-d3.-training-diagnostics-for-small-vision-models" class="level4">
+<h4 class="anchored" data-anchor-id="project-d3.-training-diagnostics-for-small-vision-models">Project D3. Training Diagnostics for Small Vision Models</h4>
+<p>Train a small classifier or segmenter and study learning curves, validation error, regularization, augmentation, label smoothing, and calibration.</p>
+<p><strong>Mathematical focus:</strong> empirical risk, cross-entropy, optimization, overfitting, calibration.</p>
+<p><strong>Possible outputs:</strong> loss curves, calibration plots, ablation table, failure examples.</p>
+</section>
+<section id="project-d4.-object-detection-metrics-and-failure-cases" class="level4">
+<h4 class="anchored" data-anchor-id="project-d4.-object-detection-metrics-and-failure-cases">Project D4. Object Detection Metrics and Failure Cases</h4>
+<p>Implement a small synthetic object-detection benchmark. Study anchors, IoU thresholds, non-maximum suppression, precision-recall curves, average precision, and localization uncertainty.</p>
+<p><strong>Mathematical focus:</strong> bounding boxes, IoU, assignment, NMS, AP, focal loss.</p>
+<p><strong>Possible outputs:</strong> detection overlays, PR curves, AP under different IoU thresholds, NMS failure cases.</p>
+</section>
+<section id="project-d5.-semantic-and-instance-segmentation-evaluation" class="level4">
+<h4 class="anchored" data-anchor-id="project-d5.-semantic-and-instance-segmentation-evaluation">Project D5. Semantic and Instance Segmentation Evaluation</h4>
+<p>Train or simulate segmentation predictions and compare cross-entropy, Dice, IoU, boundary F1, connected components, and panoptic-style matching.</p>
+<p><strong>Mathematical focus:</strong> pixelwise classification, set similarity, mask matching, boundary metrics.</p>
+<p><strong>Possible outputs:</strong> mask overlays, metric disagreement examples, component-level analysis.</p>
+</section>
+</section>
+<section id="theme-e.-modern-vision-ai" class="level3">
+<h3 class="anchored" data-anchor-id="theme-e.-modern-vision-ai">Theme E. Modern Vision AI</h3>
+<p>These projects connect to Chapters 25–30 and Labs 25–30.</p>
+<section id="project-e1.-patch-size-and-positional-encoding-in-vision-transformers" class="level4">
+<h4 class="anchored" data-anchor-id="project-e1.-patch-size-and-positional-encoding-in-vision-transformers">Project E1. Patch Size and Positional Encoding in Vision Transformers</h4>
+<p>Study how patch size and positional encoding affect attention patterns and classification or reconstruction performance in a small ViT-style model or toy transformer.</p>
+<p><strong>Mathematical focus:</strong> patch embeddings, attention, positional encoding, token complexity.</p>
+<p><strong>Possible outputs:</strong> attention maps, accuracy curves, complexity estimates, qualitative token visualizations.</p>
+</section>
+<section id="project-e2.-contrastive-learning-and-representation-collapse" class="level4">
+<h4 class="anchored" data-anchor-id="project-e2.-contrastive-learning-and-representation-collapse">Project E2. Contrastive Learning and Representation Collapse</h4>
+<p>Implement a small contrastive-learning experiment with augmentations. Compare InfoNCE, alignment/uniformity metrics, covariance eigenvalues, and linear-probe accuracy.</p>
+<p><strong>Mathematical focus:</strong> normalized embeddings, temperature, contrastive loss, representation geometry.</p>
+<p><strong>Possible outputs:</strong> embedding plots, eigenvalue spectra, retrieval examples, augmentation ablations.</p>
+</section>
+<section id="project-e3.-vision-language-retrieval-with-toy-embeddings" class="level4">
+<h4 class="anchored" data-anchor-id="project-e3.-vision-language-retrieval-with-toy-embeddings">Project E3. Vision-Language Retrieval with Toy Embeddings</h4>
+<p>Build a small image-text retrieval system using hand-designed or learned embeddings. Study cosine similarity, prompt templates, retrieval metrics, false positives, and calibration.</p>
+<p><strong>Mathematical focus:</strong> shared embedding spaces, similarity matrices, contrastive alignment, retrieval metrics.</p>
+<p><strong>Possible outputs:</strong> similarity heatmaps, top-k retrieval examples, prompt-sensitivity analysis.</p>
+</section>
+<section id="project-e4.-promptable-segmentation-as-conditional-prediction" class="level4">
+<h4 class="anchored" data-anchor-id="project-e4.-promptable-segmentation-as-conditional-prediction">Project E4. Promptable Segmentation as Conditional Prediction</h4>
+<p>Study point, box, and mask prompts for segmentation on synthetic or small real images. Analyze prompt efficiency, click correction, best-of-<span class="math inline">\(K\)</span> masks, and mask-quality calibration.</p>
+<p><strong>Mathematical focus:</strong> conditional prediction, prompt encoding, IoU/Dice, uncertainty, interaction curves.</p>
+<p><strong>Possible outputs:</strong> prompt-response visualizations, prompt-efficiency plots, failure cases.</p>
+</section>
+<section id="project-e5.-diffusion-as-iterative-denoising" class="level4">
+<h4 class="anchored" data-anchor-id="project-e5.-diffusion-as-iterative-denoising">Project E5. Diffusion as Iterative Denoising</h4>
+<p>Implement a small diffusion-style denoising process for low-dimensional or small image data. Study the forward noising process, SNR, denoising parameterizations, DDPM/DDIM-style sampling, and inpainting.</p>
+<p><strong>Mathematical focus:</strong> Gaussian noising, score/denoising interpretation, sampling, guidance, inverse problems.</p>
+<p><strong>Possible outputs:</strong> noising trajectories, denoising grids, inpainting examples, SNR plots.</p>
+</section>
+<section id="project-e6.-auditing-a-multimodal-vision-system" class="level4">
+<h4 class="anchored" data-anchor-id="project-e6.-auditing-a-multimodal-vision-system">Project E6. Auditing a Multimodal Vision System</h4>
+<p>Design a small audit for a vision-language or multimodal model. Study caption consistency, retrieval mistakes, spurious correlations, hallucination risk, calibration, and failure modes.</p>
+<p><strong>Mathematical focus:</strong> embedding similarity, uncertainty, distribution shift, evaluation metrics, responsible deployment.</p>
+<p><strong>Possible outputs:</strong> audit checklist, examples of correct/incorrect outputs, risk matrix, recommendations.</p>
+</section>
+</section>
+</section>
+<section id="dataset-suggestions" class="level2">
+<h2 class="anchored" data-anchor-id="dataset-suggestions">Dataset Suggestions</h2>
+<p>Students may use small public datasets, self-created datasets, or synthetic datasets. Good project datasets should be small enough to run in Colab and clear enough to support mathematical analysis.</p>
+<p>Possible sources include:</p>
+<ul>
+<li>small built-in datasets from <code>sklearn.datasets</code>, such as digits;</li>
+<li>synthetic images generated with NumPy, SciPy, or scikit-image style routines;</li>
+<li>small image collections curated by the student;</li>
+<li>open computer vision datasets, using a subset only;</li>
+<li>medical, scientific, or engineering images when the licensing and privacy conditions are appropriate.</li>
+</ul>
+<p>When using any dataset, students should clearly state:</p>
+<ol type="1">
+<li>where the data came from;</li>
+<li>what license or usage restrictions apply;</li>
+<li>whether personal, sensitive, or private information is present;</li>
+<li>how train/validation/test splits were created;</li>
+<li>what preprocessing was performed.</li>
+</ol>
+</section>
+<section id="reproducibility-expectations" class="level2">
+<h2 class="anchored" data-anchor-id="reproducibility-expectations">Reproducibility Expectations</h2>
+<p>Every project should be reproducible by another student. At minimum, include:</p>
+<ul>
+<li>a <code>README.md</code> with setup and run instructions;</li>
+<li>fixed random seeds where appropriate;</li>
+<li>package imports at the top of the notebook;</li>
+<li>a small default experiment that runs quickly;</li>
+<li>clear instructions for larger optional experiments;</li>
+<li>saved figures or code that regenerates figures;</li>
+<li>comments explaining nontrivial implementation steps.</li>
+</ul>
+<p>For Colab notebooks, include a badge or link using the pattern:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Open in Colab</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathCV/blob/main/path/to/notebook.ipynb)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="responsible-use-and-ethics" class="level2">
+<h2 class="anchored" data-anchor-id="responsible-use-and-ethics">Responsible Use and Ethics</h2>
+<p>Computer vision systems can affect real people. Projects should avoid privacy violations, unsafe surveillance applications, misleading claims, or unlicensed data use. Students should include a short responsible-use paragraph when appropriate.</p>
+<p>Questions to consider:</p>
+<ul>
+<li>Could this system behave differently across groups, lighting conditions, devices, or environments?</li>
+<li>Could the dataset contain sensitive information?</li>
+<li>Could errors cause harm if the system were deployed?</li>
+<li>Are uncertainty and failure cases communicated clearly?</li>
+<li>Are generated or edited images clearly identified as synthetic when necessary?</li>
+</ul>
+<p>The purpose of the final project is educational. Students should avoid overstating model performance or implying deployment readiness from small experiments.</p>
+</section>
+<section id="ai-assisted-work-policy" class="level2">
+<h2 class="anchored" data-anchor-id="ai-assisted-work-policy">AI-Assisted Work Policy</h2>
+<p>AI tools may be useful for brainstorming, debugging, explanation, and code review. However, students are responsible for the correctness of all mathematics, code, and claims in the final submission.</p>
+<p>A recommended policy is:</p>
+<ol type="1">
+<li>AI tools may be used to help understand concepts, debug code, improve writing clarity, and generate small examples.</li>
+<li>Students must verify all mathematical statements and code outputs.</li>
+<li>The report should include a brief note describing how AI tools were used, if they were used.</li>
+<li>AI-generated text should be revised by the student and checked for accuracy.</li>
+<li>AI tools should not replace the student’s own interpretation of results and failure cases.</li>
+</ol>
+</section>
+<section id="mini-rubric-for-self-assessment" class="level2">
+<h2 class="anchored" data-anchor-id="mini-rubric-for-self-assessment">Mini-Rubric for Self-Assessment</h2>
+<p>Before submitting, students should check whether they can answer the following questions.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Yes/No</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Can I state the main mathematical problem clearly?</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Did I define the key variables, losses, metrics, or maps?</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Can another student run my notebook?</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Did I include both visual and quantitative results?</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Did I compare against at least one baseline or ablation?</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Did I include failure cases?</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Did I explain what the project taught me mathematically?</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Did I cite datasets, papers, documentation, and tools?</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example-project-abstracts" class="level2">
+<h2 class="anchored" data-anchor-id="example-project-abstracts">Example Project Abstracts</h2>
+<section id="example-1.-stereo-depth-and-disparity-uncertainty" class="level3">
+<h3 class="anchored" data-anchor-id="example-1.-stereo-depth-and-disparity-uncertainty">Example 1. Stereo Depth and Disparity Uncertainty</h3>
+<p>This project studies the sensitivity of stereo depth estimation to disparity error. We generate synthetic rectified stereo pairs with known focal length, baseline, and ground-truth depth. We estimate disparity using block matching with SSD and normalized cross-correlation costs, then recover depth using <span class="math inline">\(Z=fb/d\)</span>. We compare measured depth error with the first-order uncertainty estimate <span class="math inline">\(\Delta Z \approx fb\Delta d/d^2\)</span>. The experiments show that small disparity errors produce large depth errors for distant points, illustrating why stereo reconstruction becomes unstable at large depth.</p>
+</section>
+<section id="example-2.-segmentation-metrics-under-boundary-perturbations" class="level3">
+<h3 class="anchored" data-anchor-id="example-2.-segmentation-metrics-under-boundary-perturbations">Example 2. Segmentation Metrics Under Boundary Perturbations</h3>
+<p>This project compares IoU, Dice, boundary F1, and connected-component metrics for binary segmentation. Starting from synthetic ground-truth masks, we create predictions with translations, holes, boundary noise, missing parts, and merged components. We show that IoU and Dice may remain high even when boundaries are visibly poor, while boundary F1 is sensitive to edge accuracy. The project explains why segmentation evaluation requires multiple metrics and qualitative overlays.</p>
+</section>
+<section id="example-3.-patch-embeddings-and-attention-in-a-small-vision-transformer" class="level3">
+<h3 class="anchored" data-anchor-id="example-3.-patch-embeddings-and-attention-in-a-small-vision-transformer">Example 3. Patch Embeddings and Attention in a Small Vision Transformer</h3>
+<p>This project investigates how patch size affects attention and classification in a toy vision transformer. We build patch embeddings for small grayscale images, add positional encodings, and compute attention maps across image tokens. We compare small and large patch sizes using accuracy, computational cost, and attention visualizations. The results show the tradeoff between local detail and sequence length, connecting ViT design choices to the mathematics of tokenization and attention.</p>
+</section>
+</section>
+<section id="final-submission-checklist" class="level2">
+<h2 class="anchored" data-anchor-id="final-submission-checklist">Final Submission Checklist</h2>
+<p>A complete final submission should include:</p>
+<ul class="task-list">
+<li><label><input type="checkbox">project title and team members;</label></li>
+<li><label><input type="checkbox">project question and motivation;</label></li>
+<li><label><input type="checkbox">mathematical background with equations;</label></li>
+<li><label><input type="checkbox">dataset description and preprocessing;</label></li>
+<li><label><input type="checkbox">reproducible notebook;</label></li>
+<li><label><input type="checkbox">method or algorithm description;</label></li>
+<li><label><input type="checkbox">metrics and baselines;</label></li>
+<li><label><input type="checkbox">visual results;</label></li>
+<li><label><input type="checkbox">quantitative results;</label></li>
+<li><label><input type="checkbox">failure cases;</label></li>
+<li><label><input type="checkbox">limitations and future work;</label></li>
+<li><label><input type="checkbox">responsible-use discussion when relevant;</label></li>
+<li><label><input type="checkbox">references;</label></li>
+<li><label><input type="checkbox">presentation slides or PDF.</label></li>
+</ul>
+</section>
+<section id="closing-advice" class="level2">
+<h2 class="anchored" data-anchor-id="closing-advice">Closing Advice</h2>
+<p>Choose a project that is small enough to finish but rich enough to explain. The best projects usually start with a simple mathematical question and then build careful experiments around it.</p>
+<p>A strong final project should leave the reader with a clear answer to this question:</p>
+<blockquote class="blockquote">
+<p>What did this project reveal about the mathematics of modern computer vision?</p>
+</blockquote>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script>
+function cvRenderImageAsMatrix() {
+  const el = document.getElementById('cv-image-matrix-demo');
+  if (!el || typeof Plotly === 'undefined') return;
+
+  const n = 16;
+  const z = [];
+  for (let i = 0; i < n; i++) {
+    const row = [];
+    for (let j = 0; j < n; j++) {
+      const x = (j - 7.5) / 7.5;
+      const y = (i - 7.5) / 7.5;
+      const disk = Math.exp(-5 * (x * x + y * y));
+      const stripe = 0.35 * Math.sin(8 * x + 4 * y);
+      row.push(disk + stripe);
+    }
+    z.push(row);
+  }
+
+  Plotly.newPlot(el, [{
+    z: z,
+    type: 'heatmap',
+    hovertemplate: 'row=%{y}, col=%{x}<br>intensity=%{z:.3f}<extra></extra>'
+  }], {
+    title: 'A grayscale image as a matrix of intensity values',
+    margin: {t: 55, r: 20, b: 45, l: 55},
+    xaxis: {title: 'column j', constrain: 'domain'},
+    yaxis: {title: 'row i', scaleanchor: 'x', autorange: 'reversed'}
+  }, {responsive: true, displaylogo: false});
+}
+
+function cvRenderConvolutionDemo() {
+  const el = document.getElementById('cv-convolution-demo');
+  if (!el || typeof Plotly === 'undefined') return;
+
+  const xs = [];
+  const signal = [];
+  const smooth = [];
+  const N = 151;
+  for (let k = 0; k < N; k++) {
+    const x = -3 + 6 * k / (N - 1);
+    xs.push(x);
+    const y = Math.sin(4 * x) + 0.45 * Math.sin(15 * x) + (x > 0.6 ? 1.0 : 0.0);
+    signal.push(y);
+  }
+  const kernel = [1, 4, 6, 4, 1].map(v => v / 16);
+  for (let k = 0; k < N; k++) {
+    let s = 0;
+    for (let h = -2; h <= 2; h++) {
+      const idx = Math.min(N - 1, Math.max(0, k + h));
+      s += kernel[h + 2] * signal[idx];
+    }
+    smooth.push(s);
+  }
+  Plotly.newPlot(el, [
+    {x: xs, y: signal, mode: 'lines', name: 'original signal'},
+    {x: xs, y: smooth, mode: 'lines', name: 'smoothed by convolution'}
+  ], {
+    title: 'Convolution as a local averaging operator',
+    margin: {t: 55, r: 20, b: 45, l: 55},
+    xaxis: {title: 'position'},
+    yaxis: {title: 'intensity'}
+  }, {responsive: true, displaylogo: false});
+}
+
+function cvRenderCameraProjectionDemo() {
+  const el = document.getElementById('cv-camera-projection-demo');
+  if (!el || typeof Plotly === 'undefined') return;
+
+  const X = [-1, 1, 1, -1, -1, 1, 1, -1];
+  const Y = [-1, -1, 1, 1, -1, -1, 1, 1];
+  const Z = [3, 3, 3, 3, 5, 5, 5, 5];
+  const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  const ex = [], ey = [], ez = [];
+  edges.forEach(([a,b]) => { ex.push(X[a], X[b], null); ey.push(Y[a], Y[b], null); ez.push(Z[a], Z[b], null); });
+  const u = X.map((x, i) => x / Z[i]);
+  const v = Y.map((y, i) => y / Z[i]);
+
+  Plotly.newPlot(el, [
+    {x: ex, y: ey, z: ez, mode: 'lines', type: 'scatter3d', name: '3D cube'},
+    {x: u, y: v, mode: 'markers+text', text: X.map((_,i)=>String(i)), type: 'scatter', xaxis: 'x2', yaxis: 'y2', name: 'projected points'}
+  ], {
+    title: 'Perspective projection: 3D points mapped to image coordinates',
+    margin: {t: 55, r: 20, b: 45, l: 55},
+    scene: {domain: {x: [0, .48], y: [0, 1]}, xaxis:{title:'X'}, yaxis:{title:'Y'}, zaxis:{title:'Z'}},
+    xaxis2: {domain: [.58, 1], title: 'u = X/Z', scaleanchor: 'y2'},
+    yaxis2: {domain: [0, 1], title: 'v = Y/Z'},
+    showlegend: false
+  }, {responsive: true, displaylogo: false});
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  cvRenderImageAsMatrix();
+  cvRenderConvolutionDemo();
+  cvRenderCameraProjectionDemo();
+});
+
+
+function cvCh12MakeCubeEdges(X, Y, Z) {
+  const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  const ex = [], ey = [], ez = [];
+  edges.forEach(([a, b]) => {
+    ex.push(X[a], X[b], null);
+    ey.push(Y[a], Y[b], null);
+    ez.push(Z[a], Z[b], null);
+  });
+  return {ex, ey, ez};
+}
+
+function cvRenderCh12PinholeDepthDemo() {
+  const el = document.getElementById('cv-ch12-pinhole-depth-demo');
+  if (!el || typeof Plotly === 'undefined') return;
+
+  const zValues = [2.5, 3.5, 5.0, 7.0];
+  const frames = [];
+  const sliderSteps = [];
+
+  function frameData(z0) {
+    const s = 0.9;
+    const X = [-s, s, s, -s, -s, s, s, -s];
+    const Y = [-s, -s, s, s, -s, -s, s, s];
+    const Z = [z0, z0, z0, z0, z0 + 1.2, z0 + 1.2, z0 + 1.2, z0 + 1.2];
+    const e = cvCh12MakeCubeEdges(X, Y, Z);
+    const u = X.map((x, i) => x / Z[i]);
+    const v = Y.map((y, i) => y / Z[i]);
+    return [
+      {x: e.ex, y: e.ey, z: e.ez, mode: 'lines', type: 'scatter3d', name: '3D cube'},
+      {x: u, y: v, mode: 'markers+lines', type: 'scatter', xaxis: 'x2', yaxis: 'y2', name: 'projection'}
+    ];
+  }
+
+  zValues.forEach((z0, k) => {
+    frames.push({name: String(z0), data: frameData(z0)});
+    sliderSteps.push({
+      label: 'front depth ' + z0,
+      method: 'animate',
+      args: [[String(z0)], {mode: 'immediate', frame: {duration: 300, redraw: true}, transition: {duration: 200}}]
+    });
+  });
+
+  Plotly.newPlot(el, frameData(zValues[0]), {
+    title: 'Pinhole projection: objects shrink as depth increases',
+    margin: {t: 55, r: 20, b: 65, l: 55},
+    scene: {
+      domain: {x: [0, 0.48], y: [0.15, 1]},
+      xaxis: {title: 'X'}, yaxis: {title: 'Y'}, zaxis: {title: 'Z'},
+      camera: {eye: {x: 1.5, y: 1.4, z: 0.9}}
+    },
+    xaxis2: {domain: [0.58, 1], title: 'u = X/Z', range: [-0.45, 0.45], scaleanchor: 'y2'},
+    yaxis2: {domain: [0.15, 1], title: 'v = Y/Z', range: [-0.45, 0.45]},
+    sliders: [{active: 0, currentvalue: {prefix: ''}, steps: sliderSteps}],
+    showlegend: false
+  }, {responsive: true, displaylogo: false}).then(() => Plotly.addFrames(el, frames));
+}
+
+function cvRenderCh12IntrinsicMatrixDemo() {
+  const el = document.getElementById('cv-ch12-intrinsic-matrix-demo');
+  if (!el || typeof Plotly === 'undefined') return;
+
+  const fValues = [300, 500, 800, 1100];
+  const frames = [];
+  const steps = [];
+  const cx = 320, cy = 240;
+  const base = [[-0.4, -0.3], [0.4, -0.3], [0.4, 0.3], [-0.4, 0.3], [-0.4, -0.3]];
+
+  function dataForF(f) {
+    const u = base.map(p => f * p[0] + cx);
+    const v = base.map(p => f * p[1] + cy);
+    const raysX = [cx, u[0], null, cx, u[1], null, cx, u[2], null, cx, u[3]];
+    const raysY = [cy, v[0], null, cy, v[1], null, cy, v[2], null, cy, v[3]];
+    return [
+      {x: [0, 640, 640, 0, 0], y: [0, 0, 480, 480, 0], mode: 'lines', name: 'image boundary'},
+      {x: u, y: v, mode: 'lines+markers', fill: 'toself', name: 'projected square'},
+      {x: [cx], y: [cy], mode: 'markers+text', text: ['principal point'], textposition: 'top center', name: 'principal point'},
+      {x: raysX, y: raysY, mode: 'lines', name: 'rays from principal point'}
+    ];
+  }
+
+  fValues.forEach(f => {
+    frames.push({name: String(f), data: dataForF(f)});
+    steps.push({
+      label: 'f = ' + f,
+      method: 'animate',
+      args: [[String(f)], {mode: 'immediate', frame: {duration: 300, redraw: true}, transition: {duration: 200}}]
+    });
+  });
+
+  Plotly.newPlot(el, dataForF(fValues[0]), {
+    title: 'Intrinsic matrix: focal length controls image scale',
+    margin: {t: 55, r: 25, b: 70, l: 55},
+    xaxis: {title: 'u pixel coordinate', range: [0, 640]},
+    yaxis: {title: 'v pixel coordinate', range: [480, 0], scaleanchor: 'x'},
+    sliders: [{active: 0, steps: steps}],
+    showlegend: true,
+    legend: {orientation: 'h', y: -0.22}
+  }, {responsive: true, displaylogo: false}).then(() => Plotly.addFrames(el, frames));
+}
+
+function cvRenderCh12VanishingPointDemo() {
+  const el = document.getElementById('cv-ch12-vanishing-point-demo');
+  if (!el || typeof Plotly === 'undefined') return;
+
+  const lines = [];
+  const xEnd = 8;
+  const vp = [5.5, 1.5];
+  const starts = [[-2, -2], [-2, -1], [-2, 0], [-2, 1], [-2, 2]];
+  starts.forEach((p, i) => {
+    lines.push({
+      x: [p[0], vp[0]],
+      y: [p[1], vp[1]],
+      mode: 'lines',
+      name: i === 0 ? 'projected parallel 3D lines' : '',
+      showlegend: i === 0
+    });
+  });
+  const horizon = {x: [-2.5, 7], y: [1.5, 1.5], mode: 'lines', name: 'horizon / line at infinity image'};
+  const vpTrace = {x: [vp[0]], y: [vp[1]], mode: 'markers+text', text: ['vanishing point'], textposition: 'top center', name: 'vanishing point'};
+
+  Plotly.newPlot(el, [...lines, horizon, vpTrace], {
+    title: 'Vanishing point as the image of a 3D direction',
+    margin: {t: 55, r: 20, b: 45, l: 55},
+    xaxis: {title: 'image coordinate u', range: [-2.5, 7]},
+    yaxis: {title: 'image coordinate v', range: [-2.8, 2.8], scaleanchor: 'x'},
+    legend: {orientation: 'h', y: -0.18}
+  }, {responsive: true, displaylogo: false});
+}
+
+function cvRenderCh12ProjectionJacobianDemo() {
+  const el = document.getElementById('cv-ch12-projection-jacobian-demo');
+  if (!el || typeof Plotly === 'undefined') return;
+
+  const Zs = [];
+  const sx = [];
+  const sz = [];
+  const f = 800;
+  const X = 0.6;
+  for (let k = 0; k < 120; k++) {
+    const Z = 1.5 + 8.5 * k / 119;
+    Zs.push(Z);
+    sx.push(Math.abs(f / Z));
+    sz.push(Math.abs(-f * X / (Z * Z)));
+  }
+
+  Plotly.newPlot(el, [
+    {x: Zs, y: sx, mode: 'lines', name: '|du/dX| = f/Z'},
+    {x: Zs, y: sz, mode: 'lines', name: '|du/dZ| = f|X|/Z²'}
+  ], {
+    title: 'Projection Jacobian sensitivity decreases with depth',
+    margin: {t: 55, r: 20, b: 45, l: 55},
+    xaxis: {title: 'depth Z'},
+    yaxis: {title: 'absolute sensitivity in pixels per unit'},
+    legend: {orientation: 'h', y: -0.18}
+  }, {responsive: true, displaylogo: false});
+}
+
+function cvRenderCh12DltConditioningDemo() {
+  const el = document.getElementById('cv-ch12-dlt-conditioning-demo');
+  if (!el || typeof Plotly === 'undefined') return;
+
+  const xs = [];
+  const rawCond = [];
+  const normCond = [];
+  for (let k = 0; k < 60; k++) {
+    const scale = 1 + 20 * k / 59;
+    xs.push(scale);
+    rawCond.push(80 * scale * scale + 20 * Math.sin(scale));
+    normCond.push(75 + 8 * Math.sin(scale / 2));
+  }
+  Plotly.newPlot(el, [
+    {x: xs, y: rawCond, mode: 'lines', name: 'un-normalized design matrix'},
+    {x: xs, y: normCond, mode: 'lines', name: 'after coordinate normalization'}
+  ], {
+    title: 'Coordinate normalization reduces numerical conditioning problems',
+    margin: {t: 55, r: 20, b: 45, l: 55},
+    xaxis: {title: 'coordinate scale'},
+    yaxis: {title: 'schematic condition number'},
+    legend: {orientation: 'h', y: -0.18}
+  }, {responsive: true, displaylogo: false});
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  cvRenderCh12PinholeDepthDemo();
+  cvRenderCh12IntrinsicMatrixDemo();
+  cvRenderCh12VanishingPointDemo();
+  cvRenderCh12ProjectionJacobianDemo();
+  cvRenderCh12DltConditioningDemo();
+});
+
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/wanghemath\.github\.io\/Book-MathCV\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./appendices/notation.html" class="pagination-link" aria-label="Notation and Mathematical Conventions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Notation and Mathematical Conventions</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./appendices/python-reference.html" class="pagination-link" aria-label="Python Reference for Computer Vision Labs">
+        <span class="nav-page-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Python Reference for Computer Vision Labs</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Final Projects {.unnumbered}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>::: {.hero-box}</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>A final project for *The Mathematics of Modern Computer Vision* should combine mathematical explanation, computational experimentation, and clear visual evidence.  The goal is not only to run a model, but to explain why the method works, what assumptions it makes, where it fails, and how the mathematics appears in the implementation.</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>The final project is the capstone of the book.  It asks students to take one theme from computer vision and study it as a complete mathematical-computational investigation.  A good project should connect at least three layers:</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>\text{mathematical model}</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>\longrightarrow</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>\text{algorithm or architecture}</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>\longrightarrow</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>\text{experiment and interpretation}.</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>Students may work individually or in small teams, depending on the course format.  Every project should produce a reproducible notebook, a written report, and a short presentation.</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Project Philosophy</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>Computer vision projects often become purely empirical: download a dataset, train a model, and report an accuracy number.  In this book, the project should go deeper.  Students should ask:</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>What is the mathematical object being studied?</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>What assumptions are built into the model or algorithm?</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>What loss function, metric, or optimization problem is being solved?</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>What visual evidence supports the result?</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>What failure cases reveal the limitations of the method?</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>How does the project connect to the broader development of modern vision?</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>For example, an object detection project should not only report mean average precision.  It should explain bounding-box parameterizations, IoU, non-maximum suppression or set prediction, confidence calibration, localization errors, and qualitative failure modes.  A stereo project should not only show depth maps.  It should explain disparity, triangulation, uncertainty, cost volumes, smoothness assumptions, and where the correspondence problem breaks down.</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="fu">## Required Deliverables</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>Each final project should include the following components.</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Deliverable <span class="pp">|</span> Description <span class="pp">|</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Proposal** <span class="pp">|</span> A short description of the question, dataset, mathematical methods, planned experiments, and expected challenges. <span class="pp">|</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Reproducible notebook** <span class="pp">|</span> A Colab-ready or local Jupyter notebook containing all code needed to reproduce the main experiments. <span class="pp">|</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Written report** <span class="pp">|</span> A polished report explaining the mathematical background, method, experiments, results, limitations, and conclusions. <span class="pp">|</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Presentation** <span class="pp">|</span> A short presentation with motivation, method, visual results, failure cases, and lessons learned. <span class="pp">|</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Repository folder** <span class="pp">|</span> A clean project folder with code, report, figures, and instructions. <span class="pp">|</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>A project does not need to be large to be excellent.  A small project with careful mathematics, clean experiments, and honest analysis is better than a large project with unclear assumptions and unreproducible code.</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="fu">## Suggested Repository Structure</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>Students should organize their work in a reproducible structure such as:</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="in">final-project/</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a><span class="in">├── README.md</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="in">├── report.qmd</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="in">├── presentation.pdf</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="in">├── notebooks/</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── final-project.ipynb</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="in">├── src/</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── data.py</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── models.py</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── metrics.py</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="in">├── figures/</span></span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── example-inputs.png</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── main-results.png</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── failure-cases.png</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a><span class="in">└── data/</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="in">    └── README.md</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>Large datasets should usually **not** be committed to GitHub.  Instead, include download instructions, links to public datasets, or code that loads the data in Colab.  The project should clearly explain how another student can reproduce the main results.</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a><span class="fu">## Proposal Template</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>A project proposal should be one to two pages.  It should answer the following questions.</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1. Project Title</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>Choose a title that is specific and mathematical.  For example:</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>*Stereo Matching and Depth Uncertainty from Synthetic Rectified Image Pairs*</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>*Patch Embeddings and Attention Maps in a Small Vision Transformer*</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>*Dice Loss, Boundary Error, and Failure Modes in Binary Segmentation*</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2. Main Question</span></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>State the central question in one paragraph.  Examples:</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>How does disparity error affect depth error in stereo vision?</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>How do augmentation choices affect contrastive image representations?</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>How do IoU, Dice, and boundary F1 reward different kinds of segmentation predictions?</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>How does attention change when patch size or positional encoding changes?</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3. Mathematical Background</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>List the main mathematical concepts from the book.  Include equations where appropriate, such as:</span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>\operatorname{IoU}(A,B)=\frac{|A\cap B|}{|A\cup B|},</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>\qquad</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>\operatorname{Dice}(A,B)=\frac{2|A\cap B|}{|A|+|B|}.</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>or</span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>Z = \frac{fb}{d},</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>\qquad</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>\Delta Z \approx \left|\frac{\partial Z}{\partial d}\right|\Delta d</span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>= \frac{fb}{d^2}\Delta d.</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a><span class="fu">### 4. Dataset or Synthetic Data</span></span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>Explain whether the project uses:</span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a public dataset;</span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a small curated image collection;</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>synthetic images generated by code;</span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>outputs from earlier labs;</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a combination of real and synthetic data.</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>Synthetic data is encouraged when it makes the mathematics clearer.  For example, synthetic camera geometry, synthetic segmentation masks, or synthetic motion fields allow students to know the ground truth exactly.</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a><span class="fu">### 5. Planned Experiments</span></span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a>Describe three to five experiments.  Each experiment should have a clear purpose.  For example:</span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Compare Gaussian smoothing levels before edge detection.</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Measure how calibration error changes when checkerboard poses are less diverse.</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Compare PCA features, CNN features, and ViT-style patch features for classification.</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Evaluate segmentation masks with IoU, Dice, boundary F1, and qualitative overlays.</span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a><span class="fu">### 6. Expected Results and Risks</span></span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>Explain what you expect to learn and what could go wrong.  Examples:</span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The dataset may be too small for deep training.</span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The synthetic task may be too easy unless noise or occlusion is added.</span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The metric may not reflect perceptual quality.</span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The model may overfit, requiring a smaller architecture or stronger regularization.</span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a><span class="fu">## Report Template</span></span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a>The final report should be written as a short research-style article.  A recommended structure is:</span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Abstract.**  A concise summary of the question, method, result, and conclusion.</span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Introduction.**  Motivation and connection to computer vision.</span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Mathematical Background.**  Definitions, equations, assumptions, and relevant theory.</span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Method.**  Algorithm, model, loss function, metrics, and implementation choices.</span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Experiments.**  Dataset, preprocessing, experimental design, and baselines.</span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Results.**  Tables, figures, visualizations, and quantitative metrics.</span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>**Failure Cases.**  Examples where the method performs poorly and why.</span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>**Discussion.**  Interpretation, limitations, possible improvements, and relation to the book.</span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a><span class="ss">9. </span>**Conclusion.**  Main lessons learned.</span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a><span class="ss">10. </span>**References.**  Books, papers, documentation, and datasets used.</span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a>The report should include mathematical notation, but the notation should support the explanation.  Avoid long derivations unless they are central to the project.</span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a><span class="fu">## Presentation Format</span></span>
+<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a>A short final presentation can follow this structure:</span>
+<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Slide <span class="pp">|</span> Content <span class="pp">|</span></span>
+<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a><span class="pp">|---:|---|</span></span>
+<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> Title, team members, and project question. <span class="pp">|</span></span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> Motivation and computer vision task. <span class="pp">|</span></span>
+<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> Mathematical model or key equation. <span class="pp">|</span></span>
+<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> Algorithm, architecture, or pipeline. <span class="pp">|</span></span>
+<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 5 <span class="pp">|</span> Dataset or synthetic data generation. <span class="pp">|</span></span>
+<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 6 <span class="pp">|</span> Main quantitative result. <span class="pp">|</span></span>
+<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 7 <span class="pp">|</span> Visual results. <span class="pp">|</span></span>
+<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 8 <span class="pp">|</span> Failure cases and limitations. <span class="pp">|</span></span>
+<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 9 <span class="pp">|</span> What you learned mathematically. <span class="pp">|</span></span>
+<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 10 <span class="pp">|</span> Future directions. <span class="pp">|</span></span>
+<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a>The presentation should emphasize visual evidence.  Show images, masks, attention maps, depth maps, flow fields, correspondences, or generated samples whenever possible.</span>
+<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a><span class="fu">## Evaluation Rubric</span></span>
+<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a>A suggested grading rubric is below.</span>
+<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Category <span class="pp">|</span> Weight <span class="pp">|</span> Excellent work demonstrates <span class="pp">|</span></span>
+<span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---:|---|</span></span>
+<span id="cb3-183"><a href="#cb3-183" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Mathematical understanding** <span class="pp">|</span> 25% <span class="pp">|</span> Clear definitions, correct equations, explicit assumptions, and strong connection to book concepts. <span class="pp">|</span></span>
+<span id="cb3-184"><a href="#cb3-184" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Computational implementation** <span class="pp">|</span> 20% <span class="pp">|</span> Clean, reproducible code; appropriate algorithms; correct metrics; readable notebooks. <span class="pp">|</span></span>
+<span id="cb3-185"><a href="#cb3-185" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Experimental design** <span class="pp">|</span> 20% <span class="pp">|</span> Meaningful baselines, controlled comparisons, useful ablations, and fair interpretation. <span class="pp">|</span></span>
+<span id="cb3-186"><a href="#cb3-186" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Visual and quantitative analysis** <span class="pp">|</span> 15% <span class="pp">|</span> Strong figures, overlays, plots, metrics, and failure-case analysis. <span class="pp">|</span></span>
+<span id="cb3-187"><a href="#cb3-187" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Communication** <span class="pp">|</span> 15% <span class="pp">|</span> Clear report and presentation, well-organized explanations, and appropriate citations. <span class="pp">|</span></span>
+<span id="cb3-188"><a href="#cb3-188" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Originality and reflection** <span class="pp">|</span> 5% <span class="pp">|</span> Thoughtful extensions, creative choices, or honest discussion of limitations. <span class="pp">|</span></span>
+<span id="cb3-189"><a href="#cb3-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-190"><a href="#cb3-190" aria-hidden="true" tabindex="-1"></a>The rubric can be adjusted for different course levels.  In a mathematically oriented course, the mathematical understanding component may be increased.  In a project-based AI course, the implementation and experimental design components may be increased.</span>
+<span id="cb3-191"><a href="#cb3-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-192"><a href="#cb3-192" aria-hidden="true" tabindex="-1"></a><span class="fu">## Milestones</span></span>
+<span id="cb3-193"><a href="#cb3-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-194"><a href="#cb3-194" aria-hidden="true" tabindex="-1"></a>For a semester course, the project can be developed through four milestones.</span>
+<span id="cb3-195"><a href="#cb3-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-196"><a href="#cb3-196" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Week <span class="pp">|</span> Milestone <span class="pp">|</span> Expected output <span class="pp">|</span></span>
+<span id="cb3-197"><a href="#cb3-197" aria-hidden="true" tabindex="-1"></a><span class="pp">|---:|---|---|</span></span>
+<span id="cb3-198"><a href="#cb3-198" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> Topic selection <span class="pp">|</span> One paragraph with project question and possible dataset. <span class="pp">|</span></span>
+<span id="cb3-199"><a href="#cb3-199" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 7 <span class="pp">|</span> Proposal <span class="pp">|</span> One to two pages with mathematical background and experiment plan. <span class="pp">|</span></span>
+<span id="cb3-200"><a href="#cb3-200" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 10 <span class="pp">|</span> Prototype <span class="pp">|</span> Working notebook with data loading, initial method, and first figures. <span class="pp">|</span></span>
+<span id="cb3-201"><a href="#cb3-201" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 13 <span class="pp">|</span> Draft report <span class="pp">|</span> Nearly complete report with results and failure cases. <span class="pp">|</span></span>
+<span id="cb3-202"><a href="#cb3-202" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 14 <span class="pp">|</span> Final submission <span class="pp">|</span> Report, notebook, presentation, and repository folder. <span class="pp">|</span></span>
+<span id="cb3-203"><a href="#cb3-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-204"><a href="#cb3-204" aria-hidden="true" tabindex="-1"></a>For independent study, students can use the same milestones at their own pace.</span>
+<span id="cb3-205"><a href="#cb3-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-206"><a href="#cb3-206" aria-hidden="true" tabindex="-1"></a><span class="fu">## Project Themes</span></span>
+<span id="cb3-207"><a href="#cb3-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-208"><a href="#cb3-208" aria-hidden="true" tabindex="-1"></a>The following project themes are organized by the five parts of the book.</span>
+<span id="cb3-209"><a href="#cb3-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-210"><a href="#cb3-210" aria-hidden="true" tabindex="-1"></a><span class="fu">### Theme A. Images as Mathematical Objects</span></span>
+<span id="cb3-211"><a href="#cb3-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-212"><a href="#cb3-212" aria-hidden="true" tabindex="-1"></a>These projects connect to Chapters 1--5 and Labs 1--5.</span>
+<span id="cb3-213"><a href="#cb3-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-214"><a href="#cb3-214" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project A1. Sampling, Aliasing, and Anti-Aliasing</span></span>
+<span id="cb3-215"><a href="#cb3-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-216"><a href="#cb3-216" aria-hidden="true" tabindex="-1"></a>Study how image quality changes under downsampling and interpolation.  Generate images with known frequency content, downsample them with and without smoothing, and compare nearest-neighbor, bilinear, bicubic, and Fourier-based reconstructions.</span>
+<span id="cb3-217"><a href="#cb3-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-218"><a href="#cb3-218" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** sampling, interpolation, Fourier spectra, aliasing, reconstruction error.</span>
+<span id="cb3-219"><a href="#cb3-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-220"><a href="#cb3-220" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** frequency plots, error curves, visual comparisons, anti-aliasing recommendations.</span>
+<span id="cb3-221"><a href="#cb3-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-222"><a href="#cb3-222" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project A2. SVD and PCA Compression for Image Collections</span></span>
+<span id="cb3-223"><a href="#cb3-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-224"><a href="#cb3-224" aria-hidden="true" tabindex="-1"></a>Compare single-image SVD compression with PCA compression across a collection of related images.  Study rank, reconstruction error, energy explained, and visual artifacts.</span>
+<span id="cb3-225"><a href="#cb3-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-226"><a href="#cb3-226" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** singular values, projections, low-rank approximation, principal components.</span>
+<span id="cb3-227"><a href="#cb3-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-228"><a href="#cb3-228" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** scree plots, reconstruction grids, feature-space plots, compression-quality tradeoff.</span>
+<span id="cb3-229"><a href="#cb3-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-230"><a href="#cb3-230" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project A3. Color Spaces and Illumination Robustness</span></span>
+<span id="cb3-231"><a href="#cb3-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-232"><a href="#cb3-232" aria-hidden="true" tabindex="-1"></a>Compare RGB, grayscale, HSV, Lab-style coordinates, and normalized color features for a simple visual task such as object/background separation.</span>
+<span id="cb3-233"><a href="#cb3-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-234"><a href="#cb3-234" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** coordinate transformations, normalization, histograms, invariance.</span>
+<span id="cb3-235"><a href="#cb3-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-236"><a href="#cb3-236" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** color histograms, segmentation masks, metric comparisons under lighting changes.</span>
+<span id="cb3-237"><a href="#cb3-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-238"><a href="#cb3-238" aria-hidden="true" tabindex="-1"></a><span class="fu">### Theme B. Classical Operators, Shape, and Motion</span></span>
+<span id="cb3-239"><a href="#cb3-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-240"><a href="#cb3-240" aria-hidden="true" tabindex="-1"></a>These projects connect to Chapters 6--11 and Labs 6--11.</span>
+<span id="cb3-241"><a href="#cb3-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-242"><a href="#cb3-242" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project B1. Edge Detection Under Noise and Blur</span></span>
+<span id="cb3-243"><a href="#cb3-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-244"><a href="#cb3-244" aria-hidden="true" tabindex="-1"></a>Study Sobel, Prewitt, Laplacian, Difference-of-Gaussians, and Canny-style edge detection under controlled noise and blur.</span>
+<span id="cb3-245"><a href="#cb3-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-246"><a href="#cb3-246" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** convolution, gradients, scale-space, thresholds, non-maximum suppression.</span>
+<span id="cb3-247"><a href="#cb3-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-248"><a href="#cb3-248" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** precision-recall curves for edge maps, qualitative edge overlays, sensitivity plots.</span>
+<span id="cb3-249"><a href="#cb3-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-250"><a href="#cb3-250" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project B2. Segmentation Metrics and Shape Errors</span></span>
+<span id="cb3-251"><a href="#cb3-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-252"><a href="#cb3-252" aria-hidden="true" tabindex="-1"></a>Create synthetic masks and perturb them by translation, boundary noise, holes, missing components, and merged objects.  Compare IoU, Dice, boundary F1, connected-component counts, and Hausdorff-style distances.</span>
+<span id="cb3-253"><a href="#cb3-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-254"><a href="#cb3-254" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** sets, masks, morphology, topology of components, metric behavior.</span>
+<span id="cb3-255"><a href="#cb3-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-256"><a href="#cb3-256" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** metric tables, mask overlays, examples where metrics disagree.</span>
+<span id="cb3-257"><a href="#cb3-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-258"><a href="#cb3-258" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project B3. Optical Flow from Brightness Constancy</span></span>
+<span id="cb3-259"><a href="#cb3-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-260"><a href="#cb3-260" aria-hidden="true" tabindex="-1"></a>Implement Lucas--Kanade or Horn--Schunck optical flow on synthetic image sequences with known motion.  Study the aperture problem, conditioning, smoothing, and endpoint error.</span>
+<span id="cb3-261"><a href="#cb3-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-262"><a href="#cb3-262" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** brightness constancy, local least squares, regularization, warping.</span>
+<span id="cb3-263"><a href="#cb3-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-264"><a href="#cb3-264" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** flow visualizations, endpoint-error maps, conditioning diagnostics.</span>
+<span id="cb3-265"><a href="#cb3-265" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-266"><a href="#cb3-266" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project B4. Active Contours and Level Sets</span></span>
+<span id="cb3-267"><a href="#cb3-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-268"><a href="#cb3-268" aria-hidden="true" tabindex="-1"></a>Implement a simple contour evolution method for synthetic image segmentation.  Compare edge-based and region-based energies.</span>
+<span id="cb3-269"><a href="#cb3-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-270"><a href="#cb3-270" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** curves, signed distance functions, curvature, variational energy.</span>
+<span id="cb3-271"><a href="#cb3-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-272"><a href="#cb3-272" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** contour evolution plots, convergence curves, failure cases near weak boundaries.</span>
+<span id="cb3-273"><a href="#cb3-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-274"><a href="#cb3-274" aria-hidden="true" tabindex="-1"></a><span class="fu">### Theme C. Geometry and 3D Vision</span></span>
+<span id="cb3-275"><a href="#cb3-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-276"><a href="#cb3-276" aria-hidden="true" tabindex="-1"></a>These projects connect to Chapters 12--17 and Labs 12--17.</span>
+<span id="cb3-277"><a href="#cb3-277" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-278"><a href="#cb3-278" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project C1. Camera Calibration from Synthetic Checkerboards</span></span>
+<span id="cb3-279"><a href="#cb3-279" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-280"><a href="#cb3-280" aria-hidden="true" tabindex="-1"></a>Generate synthetic checkerboard views with known camera parameters.  Estimate intrinsics and extrinsics using homographies or reprojection minimization.  Study how accuracy changes with noise and pose diversity.</span>
+<span id="cb3-281"><a href="#cb3-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-282"><a href="#cb3-282" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** homographies, intrinsic matrix, extrinsic parameters, reprojection error, conditioning.</span>
+<span id="cb3-283"><a href="#cb3-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-284"><a href="#cb3-284" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** calibration residual plots, estimated vs. true parameters, uncertainty discussion.</span>
+<span id="cb3-285"><a href="#cb3-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-286"><a href="#cb3-286" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project C2. Epipolar Geometry and RANSAC</span></span>
+<span id="cb3-287"><a href="#cb3-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-288"><a href="#cb3-288" aria-hidden="true" tabindex="-1"></a>Generate two-view correspondences with outliers.  Estimate the fundamental matrix using the normalized eight-point algorithm and RANSAC.  Compare algebraic, geometric, and Sampson residuals.</span>
+<span id="cb3-289"><a href="#cb3-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-290"><a href="#cb3-290" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** homogeneous coordinates, epipolar constraint, rank constraint, robust estimation.</span>
+<span id="cb3-291"><a href="#cb3-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-292"><a href="#cb3-292" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** epipolar-line visualizations, inlier/outlier plots, residual histograms.</span>
+<span id="cb3-293"><a href="#cb3-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-294"><a href="#cb3-294" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project C3. Stereo Depth and Uncertainty</span></span>
+<span id="cb3-295"><a href="#cb3-295" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-296"><a href="#cb3-296" aria-hidden="true" tabindex="-1"></a>Construct rectified stereo pairs from synthetic scenes and recover disparity and depth.  Analyze how disparity noise affects depth uncertainty.</span>
+<span id="cb3-297"><a href="#cb3-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-298"><a href="#cb3-298" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** disparity, triangulation, inverse depth, uncertainty propagation, matching costs.</span>
+<span id="cb3-299"><a href="#cb3-299" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-300"><a href="#cb3-300" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** disparity maps, depth maps, uncertainty maps, cost-volume slices.</span>
+<span id="cb3-301"><a href="#cb3-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-302"><a href="#cb3-302" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project C4. Tiny Structure from Motion Pipeline</span></span>
+<span id="cb3-303"><a href="#cb3-303" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-304"><a href="#cb3-304" aria-hidden="true" tabindex="-1"></a>Build a small synthetic multi-view reconstruction pipeline: generate cameras and 3D points, project to images, add noise, triangulate, and refine using bundle adjustment.</span>
+<span id="cb3-305"><a href="#cb3-305" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-306"><a href="#cb3-306" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** projection matrices, feature tracks, gauge freedom, nonlinear least squares, sparse Jacobians.</span>
+<span id="cb3-307"><a href="#cb3-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-308"><a href="#cb3-308" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** reconstructed point clouds, reprojection error before/after refinement, camera-pose plots.</span>
+<span id="cb3-309"><a href="#cb3-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-310"><a href="#cb3-310" aria-hidden="true" tabindex="-1"></a><span class="fu">### Theme D. Probability, Learning, Detection, and Segmentation</span></span>
+<span id="cb3-311"><a href="#cb3-311" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-312"><a href="#cb3-312" aria-hidden="true" tabindex="-1"></a>These projects connect to Chapters 18--24 and Labs 18--24.</span>
+<span id="cb3-313"><a href="#cb3-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-314"><a href="#cb3-314" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project D1. Probabilistic Image Denoising</span></span>
+<span id="cb3-315"><a href="#cb3-315" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-316"><a href="#cb3-316" aria-hidden="true" tabindex="-1"></a>Compare Gaussian, Laplace, and Poisson noise models for image denoising.  Study maximum likelihood, MAP estimation, and uncertainty maps.</span>
+<span id="cb3-317"><a href="#cb3-317" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-318"><a href="#cb3-318" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** likelihoods, priors, MAP estimation, residual distributions, calibration.</span>
+<span id="cb3-319"><a href="#cb3-319" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-320"><a href="#cb3-320" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** denoising comparisons, PSNR/SSIM-style metrics, residual histograms, uncertainty overlays.</span>
+<span id="cb3-321"><a href="#cb3-321" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-322"><a href="#cb3-322" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project D2. Classical Features vs. Learned Features for Classification</span></span>
+<span id="cb3-323"><a href="#cb3-323" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-324"><a href="#cb3-324" aria-hidden="true" tabindex="-1"></a>Compare raw pixels, histograms, PCA features, HOG-style features, CNN-style fixed filters, and learned representations on a small image classification task.</span>
+<span id="cb3-325"><a href="#cb3-325" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-326"><a href="#cb3-326" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** feature maps, embeddings, linear classifiers, decision boundaries, generalization.</span>
+<span id="cb3-327"><a href="#cb3-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-328"><a href="#cb3-328" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** accuracy tables, confusion matrices, feature-space visualizations, robustness checks.</span>
+<span id="cb3-329"><a href="#cb3-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-330"><a href="#cb3-330" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project D3. Training Diagnostics for Small Vision Models</span></span>
+<span id="cb3-331"><a href="#cb3-331" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-332"><a href="#cb3-332" aria-hidden="true" tabindex="-1"></a>Train a small classifier or segmenter and study learning curves, validation error, regularization, augmentation, label smoothing, and calibration.</span>
+<span id="cb3-333"><a href="#cb3-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-334"><a href="#cb3-334" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** empirical risk, cross-entropy, optimization, overfitting, calibration.</span>
+<span id="cb3-335"><a href="#cb3-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-336"><a href="#cb3-336" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** loss curves, calibration plots, ablation table, failure examples.</span>
+<span id="cb3-337"><a href="#cb3-337" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-338"><a href="#cb3-338" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project D4. Object Detection Metrics and Failure Cases</span></span>
+<span id="cb3-339"><a href="#cb3-339" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-340"><a href="#cb3-340" aria-hidden="true" tabindex="-1"></a>Implement a small synthetic object-detection benchmark.  Study anchors, IoU thresholds, non-maximum suppression, precision-recall curves, average precision, and localization uncertainty.</span>
+<span id="cb3-341"><a href="#cb3-341" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-342"><a href="#cb3-342" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** bounding boxes, IoU, assignment, NMS, AP, focal loss.</span>
+<span id="cb3-343"><a href="#cb3-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-344"><a href="#cb3-344" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** detection overlays, PR curves, AP under different IoU thresholds, NMS failure cases.</span>
+<span id="cb3-345"><a href="#cb3-345" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-346"><a href="#cb3-346" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project D5. Semantic and Instance Segmentation Evaluation</span></span>
+<span id="cb3-347"><a href="#cb3-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-348"><a href="#cb3-348" aria-hidden="true" tabindex="-1"></a>Train or simulate segmentation predictions and compare cross-entropy, Dice, IoU, boundary F1, connected components, and panoptic-style matching.</span>
+<span id="cb3-349"><a href="#cb3-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-350"><a href="#cb3-350" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** pixelwise classification, set similarity, mask matching, boundary metrics.</span>
+<span id="cb3-351"><a href="#cb3-351" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-352"><a href="#cb3-352" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** mask overlays, metric disagreement examples, component-level analysis.</span>
+<span id="cb3-353"><a href="#cb3-353" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-354"><a href="#cb3-354" aria-hidden="true" tabindex="-1"></a><span class="fu">### Theme E. Modern Vision AI</span></span>
+<span id="cb3-355"><a href="#cb3-355" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-356"><a href="#cb3-356" aria-hidden="true" tabindex="-1"></a>These projects connect to Chapters 25--30 and Labs 25--30.</span>
+<span id="cb3-357"><a href="#cb3-357" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-358"><a href="#cb3-358" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project E1. Patch Size and Positional Encoding in Vision Transformers</span></span>
+<span id="cb3-359"><a href="#cb3-359" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-360"><a href="#cb3-360" aria-hidden="true" tabindex="-1"></a>Study how patch size and positional encoding affect attention patterns and classification or reconstruction performance in a small ViT-style model or toy transformer.</span>
+<span id="cb3-361"><a href="#cb3-361" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-362"><a href="#cb3-362" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** patch embeddings, attention, positional encoding, token complexity.</span>
+<span id="cb3-363"><a href="#cb3-363" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-364"><a href="#cb3-364" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** attention maps, accuracy curves, complexity estimates, qualitative token visualizations.</span>
+<span id="cb3-365"><a href="#cb3-365" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-366"><a href="#cb3-366" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project E2. Contrastive Learning and Representation Collapse</span></span>
+<span id="cb3-367"><a href="#cb3-367" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-368"><a href="#cb3-368" aria-hidden="true" tabindex="-1"></a>Implement a small contrastive-learning experiment with augmentations.  Compare InfoNCE, alignment/uniformity metrics, covariance eigenvalues, and linear-probe accuracy.</span>
+<span id="cb3-369"><a href="#cb3-369" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-370"><a href="#cb3-370" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** normalized embeddings, temperature, contrastive loss, representation geometry.</span>
+<span id="cb3-371"><a href="#cb3-371" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-372"><a href="#cb3-372" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** embedding plots, eigenvalue spectra, retrieval examples, augmentation ablations.</span>
+<span id="cb3-373"><a href="#cb3-373" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-374"><a href="#cb3-374" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project E3. Vision-Language Retrieval with Toy Embeddings</span></span>
+<span id="cb3-375"><a href="#cb3-375" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-376"><a href="#cb3-376" aria-hidden="true" tabindex="-1"></a>Build a small image-text retrieval system using hand-designed or learned embeddings.  Study cosine similarity, prompt templates, retrieval metrics, false positives, and calibration.</span>
+<span id="cb3-377"><a href="#cb3-377" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-378"><a href="#cb3-378" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** shared embedding spaces, similarity matrices, contrastive alignment, retrieval metrics.</span>
+<span id="cb3-379"><a href="#cb3-379" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-380"><a href="#cb3-380" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** similarity heatmaps, top-k retrieval examples, prompt-sensitivity analysis.</span>
+<span id="cb3-381"><a href="#cb3-381" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-382"><a href="#cb3-382" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project E4. Promptable Segmentation as Conditional Prediction</span></span>
+<span id="cb3-383"><a href="#cb3-383" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-384"><a href="#cb3-384" aria-hidden="true" tabindex="-1"></a>Study point, box, and mask prompts for segmentation on synthetic or small real images.  Analyze prompt efficiency, click correction, best-of-$K$ masks, and mask-quality calibration.</span>
+<span id="cb3-385"><a href="#cb3-385" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-386"><a href="#cb3-386" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** conditional prediction, prompt encoding, IoU/Dice, uncertainty, interaction curves.</span>
+<span id="cb3-387"><a href="#cb3-387" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-388"><a href="#cb3-388" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** prompt-response visualizations, prompt-efficiency plots, failure cases.</span>
+<span id="cb3-389"><a href="#cb3-389" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-390"><a href="#cb3-390" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project E5. Diffusion as Iterative Denoising</span></span>
+<span id="cb3-391"><a href="#cb3-391" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-392"><a href="#cb3-392" aria-hidden="true" tabindex="-1"></a>Implement a small diffusion-style denoising process for low-dimensional or small image data.  Study the forward noising process, SNR, denoising parameterizations, DDPM/DDIM-style sampling, and inpainting.</span>
+<span id="cb3-393"><a href="#cb3-393" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-394"><a href="#cb3-394" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** Gaussian noising, score/denoising interpretation, sampling, guidance, inverse problems.</span>
+<span id="cb3-395"><a href="#cb3-395" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-396"><a href="#cb3-396" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** noising trajectories, denoising grids, inpainting examples, SNR plots.</span>
+<span id="cb3-397"><a href="#cb3-397" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-398"><a href="#cb3-398" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Project E6. Auditing a Multimodal Vision System</span></span>
+<span id="cb3-399"><a href="#cb3-399" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-400"><a href="#cb3-400" aria-hidden="true" tabindex="-1"></a>Design a small audit for a vision-language or multimodal model.  Study caption consistency, retrieval mistakes, spurious correlations, hallucination risk, calibration, and failure modes.</span>
+<span id="cb3-401"><a href="#cb3-401" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-402"><a href="#cb3-402" aria-hidden="true" tabindex="-1"></a>**Mathematical focus:** embedding similarity, uncertainty, distribution shift, evaluation metrics, responsible deployment.</span>
+<span id="cb3-403"><a href="#cb3-403" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-404"><a href="#cb3-404" aria-hidden="true" tabindex="-1"></a>**Possible outputs:** audit checklist, examples of correct/incorrect outputs, risk matrix, recommendations.</span>
+<span id="cb3-405"><a href="#cb3-405" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-406"><a href="#cb3-406" aria-hidden="true" tabindex="-1"></a><span class="fu">## Dataset Suggestions</span></span>
+<span id="cb3-407"><a href="#cb3-407" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-408"><a href="#cb3-408" aria-hidden="true" tabindex="-1"></a>Students may use small public datasets, self-created datasets, or synthetic datasets.  Good project datasets should be small enough to run in Colab and clear enough to support mathematical analysis.</span>
+<span id="cb3-409"><a href="#cb3-409" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-410"><a href="#cb3-410" aria-hidden="true" tabindex="-1"></a>Possible sources include:</span>
+<span id="cb3-411"><a href="#cb3-411" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-412"><a href="#cb3-412" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>small built-in datasets from <span class="in">`sklearn.datasets`</span>, such as digits;</span>
+<span id="cb3-413"><a href="#cb3-413" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>synthetic images generated with NumPy, SciPy, or scikit-image style routines;</span>
+<span id="cb3-414"><a href="#cb3-414" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>small image collections curated by the student;</span>
+<span id="cb3-415"><a href="#cb3-415" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>open computer vision datasets, using a subset only;</span>
+<span id="cb3-416"><a href="#cb3-416" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>medical, scientific, or engineering images when the licensing and privacy conditions are appropriate.</span>
+<span id="cb3-417"><a href="#cb3-417" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-418"><a href="#cb3-418" aria-hidden="true" tabindex="-1"></a>When using any dataset, students should clearly state:</span>
+<span id="cb3-419"><a href="#cb3-419" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-420"><a href="#cb3-420" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>where the data came from;</span>
+<span id="cb3-421"><a href="#cb3-421" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>what license or usage restrictions apply;</span>
+<span id="cb3-422"><a href="#cb3-422" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>whether personal, sensitive, or private information is present;</span>
+<span id="cb3-423"><a href="#cb3-423" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>how train/validation/test splits were created;</span>
+<span id="cb3-424"><a href="#cb3-424" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>what preprocessing was performed.</span>
+<span id="cb3-425"><a href="#cb3-425" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-426"><a href="#cb3-426" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reproducibility Expectations</span></span>
+<span id="cb3-427"><a href="#cb3-427" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-428"><a href="#cb3-428" aria-hidden="true" tabindex="-1"></a>Every project should be reproducible by another student.  At minimum, include:</span>
+<span id="cb3-429"><a href="#cb3-429" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-430"><a href="#cb3-430" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a <span class="in">`README.md`</span> with setup and run instructions;</span>
+<span id="cb3-431"><a href="#cb3-431" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>fixed random seeds where appropriate;</span>
+<span id="cb3-432"><a href="#cb3-432" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>package imports at the top of the notebook;</span>
+<span id="cb3-433"><a href="#cb3-433" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a small default experiment that runs quickly;</span>
+<span id="cb3-434"><a href="#cb3-434" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>clear instructions for larger optional experiments;</span>
+<span id="cb3-435"><a href="#cb3-435" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>saved figures or code that regenerates figures;</span>
+<span id="cb3-436"><a href="#cb3-436" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>comments explaining nontrivial implementation steps.</span>
+<span id="cb3-437"><a href="#cb3-437" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-438"><a href="#cb3-438" aria-hidden="true" tabindex="-1"></a>For Colab notebooks, include a badge or link using the pattern:</span>
+<span id="cb3-439"><a href="#cb3-439" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-440"><a href="#cb3-440" aria-hidden="true" tabindex="-1"></a><span class="in">```markdown</span></span>
+<span id="cb3-441"><a href="#cb3-441" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Open in Colab</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathCV/blob/main/path/to/notebook.ipynb)</span></span>
+<span id="cb3-442"><a href="#cb3-442" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-443"><a href="#cb3-443" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-444"><a href="#cb3-444" aria-hidden="true" tabindex="-1"></a><span class="fu">## Responsible Use and Ethics</span></span>
+<span id="cb3-445"><a href="#cb3-445" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-446"><a href="#cb3-446" aria-hidden="true" tabindex="-1"></a>Computer vision systems can affect real people.  Projects should avoid privacy violations, unsafe surveillance applications, misleading claims, or unlicensed data use.  Students should include a short responsible-use paragraph when appropriate.</span>
+<span id="cb3-447"><a href="#cb3-447" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-448"><a href="#cb3-448" aria-hidden="true" tabindex="-1"></a>Questions to consider:</span>
+<span id="cb3-449"><a href="#cb3-449" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-450"><a href="#cb3-450" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Could this system behave differently across groups, lighting conditions, devices, or environments?</span>
+<span id="cb3-451"><a href="#cb3-451" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Could the dataset contain sensitive information?</span>
+<span id="cb3-452"><a href="#cb3-452" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Could errors cause harm if the system were deployed?</span>
+<span id="cb3-453"><a href="#cb3-453" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Are uncertainty and failure cases communicated clearly?</span>
+<span id="cb3-454"><a href="#cb3-454" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Are generated or edited images clearly identified as synthetic when necessary?</span>
+<span id="cb3-455"><a href="#cb3-455" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-456"><a href="#cb3-456" aria-hidden="true" tabindex="-1"></a>The purpose of the final project is educational.  Students should avoid overstating model performance or implying deployment readiness from small experiments.</span>
+<span id="cb3-457"><a href="#cb3-457" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-458"><a href="#cb3-458" aria-hidden="true" tabindex="-1"></a><span class="fu">## AI-Assisted Work Policy</span></span>
+<span id="cb3-459"><a href="#cb3-459" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-460"><a href="#cb3-460" aria-hidden="true" tabindex="-1"></a>AI tools may be useful for brainstorming, debugging, explanation, and code review.  However, students are responsible for the correctness of all mathematics, code, and claims in the final submission.</span>
+<span id="cb3-461"><a href="#cb3-461" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-462"><a href="#cb3-462" aria-hidden="true" tabindex="-1"></a>A recommended policy is:</span>
+<span id="cb3-463"><a href="#cb3-463" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-464"><a href="#cb3-464" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>AI tools may be used to help understand concepts, debug code, improve writing clarity, and generate small examples.</span>
+<span id="cb3-465"><a href="#cb3-465" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Students must verify all mathematical statements and code outputs.</span>
+<span id="cb3-466"><a href="#cb3-466" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>The report should include a brief note describing how AI tools were used, if they were used.</span>
+<span id="cb3-467"><a href="#cb3-467" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>AI-generated text should be revised by the student and checked for accuracy.</span>
+<span id="cb3-468"><a href="#cb3-468" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>AI tools should not replace the student's own interpretation of results and failure cases.</span>
+<span id="cb3-469"><a href="#cb3-469" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-470"><a href="#cb3-470" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mini-Rubric for Self-Assessment</span></span>
+<span id="cb3-471"><a href="#cb3-471" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-472"><a href="#cb3-472" aria-hidden="true" tabindex="-1"></a>Before submitting, students should check whether they can answer the following questions.</span>
+<span id="cb3-473"><a href="#cb3-473" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-474"><a href="#cb3-474" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Question <span class="pp">|</span> Yes/No <span class="pp">|</span></span>
+<span id="cb3-475"><a href="#cb3-475" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb3-476"><a href="#cb3-476" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Can I state the main mathematical problem clearly? <span class="pp">|</span>  <span class="pp">|</span></span>
+<span id="cb3-477"><a href="#cb3-477" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Did I define the key variables, losses, metrics, or maps? <span class="pp">|</span>  <span class="pp">|</span></span>
+<span id="cb3-478"><a href="#cb3-478" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Can another student run my notebook? <span class="pp">|</span>  <span class="pp">|</span></span>
+<span id="cb3-479"><a href="#cb3-479" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Did I include both visual and quantitative results? <span class="pp">|</span>  <span class="pp">|</span></span>
+<span id="cb3-480"><a href="#cb3-480" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Did I compare against at least one baseline or ablation? <span class="pp">|</span>  <span class="pp">|</span></span>
+<span id="cb3-481"><a href="#cb3-481" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Did I include failure cases? <span class="pp">|</span>  <span class="pp">|</span></span>
+<span id="cb3-482"><a href="#cb3-482" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Did I explain what the project taught me mathematically? <span class="pp">|</span>  <span class="pp">|</span></span>
+<span id="cb3-483"><a href="#cb3-483" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Did I cite datasets, papers, documentation, and tools? <span class="pp">|</span>  <span class="pp">|</span></span>
+<span id="cb3-484"><a href="#cb3-484" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-485"><a href="#cb3-485" aria-hidden="true" tabindex="-1"></a><span class="fu">## Example Project Abstracts</span></span>
+<span id="cb3-486"><a href="#cb3-486" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-487"><a href="#cb3-487" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example 1. Stereo Depth and Disparity Uncertainty</span></span>
+<span id="cb3-488"><a href="#cb3-488" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-489"><a href="#cb3-489" aria-hidden="true" tabindex="-1"></a>This project studies the sensitivity of stereo depth estimation to disparity error.  We generate synthetic rectified stereo pairs with known focal length, baseline, and ground-truth depth.  We estimate disparity using block matching with SSD and normalized cross-correlation costs, then recover depth using $Z=fb/d$.  We compare measured depth error with the first-order uncertainty estimate $\Delta Z \approx fb\Delta d/d^2$.  The experiments show that small disparity errors produce large depth errors for distant points, illustrating why stereo reconstruction becomes unstable at large depth.</span>
+<span id="cb3-490"><a href="#cb3-490" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-491"><a href="#cb3-491" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example 2. Segmentation Metrics Under Boundary Perturbations</span></span>
+<span id="cb3-492"><a href="#cb3-492" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-493"><a href="#cb3-493" aria-hidden="true" tabindex="-1"></a>This project compares IoU, Dice, boundary F1, and connected-component metrics for binary segmentation.  Starting from synthetic ground-truth masks, we create predictions with translations, holes, boundary noise, missing parts, and merged components.  We show that IoU and Dice may remain high even when boundaries are visibly poor, while boundary F1 is sensitive to edge accuracy.  The project explains why segmentation evaluation requires multiple metrics and qualitative overlays.</span>
+<span id="cb3-494"><a href="#cb3-494" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-495"><a href="#cb3-495" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example 3. Patch Embeddings and Attention in a Small Vision Transformer</span></span>
+<span id="cb3-496"><a href="#cb3-496" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-497"><a href="#cb3-497" aria-hidden="true" tabindex="-1"></a>This project investigates how patch size affects attention and classification in a toy vision transformer.  We build patch embeddings for small grayscale images, add positional encodings, and compute attention maps across image tokens.  We compare small and large patch sizes using accuracy, computational cost, and attention visualizations.  The results show the tradeoff between local detail and sequence length, connecting ViT design choices to the mathematics of tokenization and attention.</span>
+<span id="cb3-498"><a href="#cb3-498" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-499"><a href="#cb3-499" aria-hidden="true" tabindex="-1"></a><span class="fu">## Final Submission Checklist</span></span>
+<span id="cb3-500"><a href="#cb3-500" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-501"><a href="#cb3-501" aria-hidden="true" tabindex="-1"></a>A complete final submission should include:</span>
+<span id="cb3-502"><a href="#cb3-502" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-503"><a href="#cb3-503" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> project title and team members;</span>
+<span id="cb3-504"><a href="#cb3-504" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> project question and motivation;</span>
+<span id="cb3-505"><a href="#cb3-505" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> mathematical background with equations;</span>
+<span id="cb3-506"><a href="#cb3-506" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> dataset description and preprocessing;</span>
+<span id="cb3-507"><a href="#cb3-507" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> reproducible notebook;</span>
+<span id="cb3-508"><a href="#cb3-508" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> method or algorithm description;</span>
+<span id="cb3-509"><a href="#cb3-509" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> metrics and baselines;</span>
+<span id="cb3-510"><a href="#cb3-510" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> visual results;</span>
+<span id="cb3-511"><a href="#cb3-511" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> quantitative results;</span>
+<span id="cb3-512"><a href="#cb3-512" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> failure cases;</span>
+<span id="cb3-513"><a href="#cb3-513" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> limitations and future work;</span>
+<span id="cb3-514"><a href="#cb3-514" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> responsible-use discussion when relevant;</span>
+<span id="cb3-515"><a href="#cb3-515" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> references;</span>
+<span id="cb3-516"><a href="#cb3-516" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> presentation slides or PDF.</span>
+<span id="cb3-517"><a href="#cb3-517" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-518"><a href="#cb3-518" aria-hidden="true" tabindex="-1"></a><span class="fu">## Closing Advice</span></span>
+<span id="cb3-519"><a href="#cb3-519" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-520"><a href="#cb3-520" aria-hidden="true" tabindex="-1"></a>Choose a project that is small enough to finish but rich enough to explain.  The best projects usually start with a simple mathematical question and then build careful experiments around it.</span>
+<span id="cb3-521"><a href="#cb3-521" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-522"><a href="#cb3-522" aria-hidden="true" tabindex="-1"></a>A strong final project should leave the reader with a clear answer to this question:</span>
+<span id="cb3-523"><a href="#cb3-523" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-524"><a href="#cb3-524" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; What did this project reveal about the mathematics of modern computer vision?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wanghemath/Book-MathCV/edit/main/final-projects.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wanghemath/Book-MathCV/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

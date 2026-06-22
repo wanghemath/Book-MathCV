@@ -1,0 +1,29 @@
+---
+title: "References"
+bibliography: references.bib
+nocite: |
+  @*
+---
+
+# References {.unnumbered}
+
+This page lists the main references for *The Mathematics of Modern Computer Vision*. The bibliography supports the mathematical foundations, classical computer vision methods, geometric vision, optimization, probabilistic modeling, and modern deep/multimodal vision topics developed throughout the book.
+
+## Recommended starting references
+
+For a broad modern overview of computer vision algorithms, start with Szeliski [-@szeliski2022computer]. For projective geometry, calibration, epipolar geometry, stereo, and structure from motion, use Hartley and Zisserman [-@hartley2004multiple]. For digital image processing foundations, including filtering, Fourier analysis, morphology, and restoration, use Gonzalez and Woods [-@gonzalez2018digital]. For probabilistic modeling and statistical learning foundations, see Prince [-@prince2012computer], Bishop [-@bishop2006pattern], and Hastie, Tibshirani, and Friedman [-@hastie2009elements]. For deep learning foundations, use Goodfellow, Bengio, and Courville [-@goodfellow2016deep].
+
+## How this bibliography is organized
+
+The references cover the following strands of the book:
+
+- **Image processing and mathematical foundations:** pixels, functions on domains, Fourier analysis, convolution, local operators, edges, morphology, and variational models.
+- **Classical and geometric computer vision:** cameras, calibration, epipolar geometry, stereo, optical flow, structure from motion, and bundle adjustment.
+- **Statistical and probabilistic vision:** random fields, likelihood models, MAP estimation, robust losses, uncertainty, and calibration.
+- **Machine learning for vision:** classification, representation learning, CNNs, optimization, detection, segmentation, and evaluation metrics.
+- **Modern foundation models:** vision transformers, self-supervised learning, vision-language models, promptable segmentation, diffusion models, neural fields, and multimodal systems.
+
+The entries are stored in `references.bib`. Quarto/Pandoc will automatically format the bibliography below.
+
+::: {#refs}
+:::

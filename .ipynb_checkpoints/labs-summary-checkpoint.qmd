@@ -1,0 +1,43 @@
+---
+title: "Computer Labs"
+subtitle: "Mathematical Foundations of Modern Computer Vision"
+format:
+  html:
+    toc: true
+    number-sections: false
+---
+
+# Computer Labs
+
+These computer labs are designed for independent study. Each notebook begins with the mathematical background needed before programming, then moves gradually into Python experiments, visual checks, exercises, and a short mini-project.
+
+The labs are stored in the `labs/` folder and can be opened directly in Google Colab from the links below.
+
+## How to use the labs
+
+1. Read the background notes before running code.
+2. Run every code cell in order.
+3. Complete the exercises in the notebook.
+4. Modify the examples and write short explanations in your own words.
+5. Save a copy of the notebook in your own Google Drive if you want to keep your work.
+
+## Lab table
+
+| Lab | Topic | Notebook | Open in Colab |
+|---:|---|---|---|
+| 1 | Images as Mathematical Objects: Pixels, Coordinates, Channels, and Simple Operators | [Download](labs/lab-01-images-as-mathematical-objects.ipynb) | [Open in Colab](https://colab.research.google.com/github/wanghemath/Book-MathCV/blob/main/labs/lab-01-images-as-mathematical-objects.ipynb) |
+
+## Lab 1 overview
+
+Lab 1 introduces the mathematical representation of images. Students construct synthetic grayscale and RGB images, study row-column coordinates, normalize pixel values, flatten images into vectors, compute finite differences, apply convolution filters, and build a small edge-detection pipeline.
+
+Main concepts:
+
+- grayscale images as functions on finite grids;
+- RGB images as vector-valued functions;
+- row-column indexing versus Cartesian plotting;
+- brightness, contrast, and normalization;
+- image vectorization and similarity;
+- finite differences, gradient magnitude, and edge maps;
+- convolution as a local linear operator;
+- feature vectors as a bridge from classical vision to AI models.
